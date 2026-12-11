@@ -18,7 +18,6 @@
       background: linear-gradient(90deg, #f3ecdc 0%, #f7f2e7 50%, #f2ebd9 100%) !important; 
     }
     .orange-active { border-color: #f07f3e !important; color: #f07f3e !important; font-weight: 500 !important; }
-    .divider-line { border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 14px; }
 
     .nav-overlay {
       position: fixed;
@@ -40,10 +39,10 @@
       display: none;
     }
     .nav-item-row {
-      padding: 14px 20px;
+      padding: 13px 20px;
       border-bottom: 1px solid rgba(255,255,255,0.2);
       color: #ffffff !important;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
     }
 
@@ -53,7 +52,7 @@
       left: 50%;
       transform: translate(-50%, -50%);
       width: 90%;
-      max-width: 380px;
+      max-width: 360px;
       background-color: white;
       border-radius: 8px;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
@@ -137,11 +136,13 @@
         <button id="nav-more" onclick="toggleMoreDropdown()" class="text-white !color-white hover:opacity-85 transition flex items-center gap-1">
           <span>More</span><span class="text-[11px]">⌄</span>
         </button>
-        <div id="more-dropdown" class="hidden absolute left-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg py-1 z-50 text-xs">
-          <button onclick="showView('attendance'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-orange-50 text-gray-700">Attendance</button>
-          <button onclick="showView('calendar'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-orange-50 text-gray-700">Academic Calendar</button>
-          <button onclick="showView('support'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-orange-50 text-gray-700">Support Request</button>
-          <button onclick="showView('feedback'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-orange-50 text-gray-700">Feedback</button>
+        <div id="more-dropdown" class="hidden absolute left-0 mt-2 w-48 bg-[#f58220] border border-orange-300 rounded shadow-lg py-1 z-50 text-xs">
+          <button onclick="showView('support'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-[#a85513] text-white !color-white border-b border-white/20">Support Request</button>
+          <button onclick="showView('attendance'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-[#a85513] text-white !color-white border-b border-white/20">Attendance</button>
+          <button onclick="showView('calendar'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-[#a85513] text-white !color-white border-b border-white/20">Academic Calendar</button>
+          <button onclick="showView('success'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-[#a85513] text-white !color-white border-b border-white/20">Student Success</button>
+          <button onclick="showView('placement'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-[#a85513] text-white !color-white border-b border-white/20">Placement Drives</button>
+          <button onclick="showView('feedback'); toggleMoreDropdown()" class="w-full text-left px-4 py-2.5 hover:bg-[#a85513] text-white !color-white">Feedback</button>
         </div>
       </div>
     </nav>
@@ -159,9 +160,11 @@
       <div class="nav-item-row" onclick="openPopup('academics')">Academics</div>
       <div class="nav-item-row" onclick="showView('finance')">Finance</div>
       <div class="nav-item-row" onclick="showView('applications')">Applications</div>
+      <div class="nav-item-row" onclick="showView('support')">Support Request</div>
       <div class="nav-item-row" onclick="showView('attendance')">Attendance</div>
       <div class="nav-item-row" onclick="showView('calendar')">Academic Calendar</div>
-      <div class="nav-item-row" onclick="showView('support')">Support Request</div>
+      <div class="nav-item-row" onclick="showView('success')">Student Success</div>
+      <div class="nav-item-row" onclick="showView('placement')">Placement Drives</div>
       <div class="nav-item-row" onclick="showView('feedback')">Feedback</div>
     </div>
 
@@ -180,20 +183,20 @@
       </div>
     </div>
 
-    <main class="max-w-6xl mx-auto p-4 md:py-8 w-full">
+    <main class="max-w-6xl mx-auto p-4 md:py-6 w-full">
 
-      <!-- VIEW 0: HOME (WELCOME & NOTICE BOARD) -->
-      <div id="view-home" class="space-y-7">
-        <div class="text-center pt-2">
+      <!-- ================= VIEW 0: HOME ================= -->
+      <div id="view-home" class="space-y-6">
+        <div class="text-center pt-1">
           <h1 class="text-2xl md:text-[26px] text-gray-800 tracking-normal">Welcome, DEISHITA!</h1>
         </div>
 
         <!-- 9-Step Semester & Degree Award Progress Bar -->
-        <div class="overflow-x-auto pb-2">
+        <div class="overflow-x-auto pb-1">
           <div class="grid grid-cols-9 gap-1.5 min-w-[880px] text-center text-[11px]">
-            <div class="sem-pill-first py-2.5 flex items-center justify-center font-bold">✓</div>
-            <div class="sem-pill-done py-2.5 flex items-center justify-center font-bold">✓</div>
-            <div class="sem-pill-active py-2.5 rounded-sm flex items-center justify-center">SEM III</div>
+            <div onclick="showAcademicTab('result'); switchSemester('sem1')" class="sem-pill-first py-2.5 flex items-center justify-center font-bold cursor-pointer">✓</div>
+            <div onclick="showAcademicTab('result'); switchSemester('sem2')" class="sem-pill-done py-2.5 flex items-center justify-center font-bold cursor-pointer">✓</div>
+            <div onclick="showAcademicTab('result'); switchSemester('sem3')" class="sem-pill-active py-2.5 rounded-sm flex items-center justify-center cursor-pointer">SEM III</div>
             <div class="sem-pill-upcoming py-2.5 rounded-sm flex items-center justify-center">SEM IV</div>
             <div class="sem-pill-upcoming py-2.5 rounded-sm flex items-center justify-center">SEM V</div>
             <div class="sem-pill-upcoming py-2.5 rounded-sm flex items-center justify-center">SEM VI</div>
@@ -222,49 +225,374 @@
               <button onclick="filterNotices('university')" id="cat-university" class="w-full text-left px-3.5 py-3 hover:bg-orange-50/40 transition">University Notifications</button>
             </div>
 
-            <div id="notice-list" class="md:col-span-3 border border-gray-200 rounded-lg p-3 bg-[#faf7f2]/60 space-y-2.5 max-h-[340px] overflow-y-auto"></div>
+            <div id="notice-list" class="md:col-span-3 border border-gray-200 rounded-lg p-3 bg-[#faf7f2]/60 space-y-2.5 max-h-[290px] overflow-y-auto"></div>
           </div>
         </div>
 
         <div class="flex justify-end">
-          <button onclick="showAcademicTab('result')" class="text-xs text-[#f58220] !color-[#f58220] hover:underline">Navigate to LMS / Results</button>
+          <button onclick="showAcademicTab('result')" class="text-xs text-[#f58220] !color-[#f58220] hover:underline">Navigate to LMS</button>
+        </div>
+
+        <!-- Home Bottom Grid: Student Clubs | Student Info Card | Schedule For the Day -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+          <!-- Left: Student Clubs -->
+          <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">👥</span>
+              <span class="text-xs font-medium text-gray-800">Student Clubs</span>
+            </div>
+            <div class="divide-y divide-gray-100 text-xs">
+              <div class="py-2.5 flex items-center gap-2 text-gray-600"><span class="text-gray-400">›</span> Dr Shrinath Hadimani</div>
+              <div class="py-2.5 flex items-center gap-2 text-gray-600"><span class="text-gray-400">›</span> Vadraja Bhatta G R - Student Guardian</div>
+              <div class="py-2.5 flex items-center gap-2 text-gray-600"><span class="text-gray-400">›</span> Dr. Mahasweta Laskar - Student Guardian</div>
+            </div>
+          </div>
+
+          <!-- Center: Student Profile Summary Card -->
+          <div class="md:col-span-2 bg-white border border-gray-200 rounded-xl p-5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+            <div class="flex flex-col items-center text-center">
+              <div class="w-24 h-28 border border-gray-200 overflow-hidden bg-gray-50 rounded mb-2">
+                <img src="student.png" class="w-full h-full object-cover" alt="Student" onerror="this.src='https://placehold.co/120x150?text=Photo'"/>
+              </div>
+              <div class="text-xs text-gray-700 font-medium">251090570001</div>
+              <div class="text-xs text-gray-800">JAIN DEISHITA JITENDRA</div>
+              <div class="mt-1.5 text-[11px] text-gray-500">Status: <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white !color-white text-[10px]">Regular</span></div>
+            </div>
+
+            <div class="sm:col-span-2 space-y-2 text-[11px]">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded bg-[#1d70b8] text-white !color-white flex items-center justify-center text-xs shrink-0 mt-0.5">🎓</span>
+                <div>
+                  <div class="text-gray-800 font-medium">Manipal Institute of Technology (MIT), Manipal</div>
+                  <div class="text-gray-500">Bachelor of Technology (B.Tech.) in Mathematics and Computing</div>
+                </div>
+              </div>
+              <div class="text-[#f58220] !color-[#f58220] pl-8 break-all">deishita.mitmpl2025@learner.manipal.edu</div>
+              <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 pl-8 pt-1 text-gray-600">
+                <div><span class="text-gray-400">Roll No.:</span> A001</div>
+                <div><span class="text-gray-400">Admission Date:</span> 23-05-2025</div>
+                <div><span class="text-gray-400">Total Terms:</span> 8</div>
+                <div><span class="text-gray-400">Academic Level:</span></div>
+                <div><span class="text-gray-400">Ongoing Semester:</span> III</div>
+                <div><span class="text-gray-400">Birth Date:</span></div>
+                <div><span class="text-gray-400">Program Type:</span> BTech</div>
+                <div><span class="text-gray-400">Program Code:</span> 957</div>
+                <div class="col-span-2"><span class="text-gray-400">ExpectedGraduation Date:</span> 23-05-2029</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Schedule For the Day -->
+          <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">📅</span>
+                <span class="text-xs font-medium text-gray-800">Schedule For the Day</span>
+              </div>
+              <span class="border border-gray-300 rounded px-2 py-0.5 text-[10px] text-gray-600">12-12-2026</span>
+            </div>
+            <div class="h-28 flex items-center justify-center text-xs text-gray-400">No classes scheduled today</div>
+          </div>
+        </div>
+
+        <!-- Home Bottom Attendance Percentage Widget -->
+        <div class="max-w-2xl mx-auto bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">📊</span>
+              <div>
+                <div class="text-xs font-medium text-gray-800">Attendance Percentage</div>
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full border border-orange-300 text-[#f58220] !color-[#f58220] text-[10px]">Semester - III</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-500">
+              <span>Average Attendance</span>
+              <span class="text-[#f58220] cursor-pointer" onclick="showView('attendance')">↗</span>
+            </div>
+          </div>
+
+          <div id="home-attendance-widget" class="divide-y divide-gray-100 text-xs"></div>
         </div>
       </div>
 
-      <!-- VIEW 1: PROFILE -->
-      <div id="view-profile" class="grid grid-cols-1 md:grid-cols-3 gap-6 hidden">
-        <div class="flex flex-col items-center text-center bg-white md:border md:border-gray-200 md:p-6 md:rounded-lg md:shadow-sm">
-          <div class="w-36 h-44 border border-gray-200 overflow-hidden flex items-center justify-center mb-3 bg-gray-50 shadow-sm rounded relative">
-            <img src="student.png" class="w-full h-full object-cover" alt="Student Profile" onerror="this.src='https://placehold.co/150x200?text=Student+Photo'"/>
-          </div>
-          <span class="text-sm tracking-wide block text-gray-500">251090570001</span>
-          <span class="text-base block text-gray-800 tracking-wide mt-0.5">JAIN DEISHITA JITENDRA</span>
-          <div class="mt-3 px-6 py-0.5 bg-emerald-600 rounded-full text-white text-xs !color-white">Regular</div>
+      <!-- ================= VIEW 1: INSIGHTS ✨ ================= -->
+      <div id="view-insights" class="space-y-5 hidden">
+        <!-- Loading State -->
+        <div id="insights-loader" class="bg-white border border-gray-200 rounded-xl p-16 text-center shadow-sm space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-full bg-indigo-950 text-white flex items-center justify-center text-xl">✨</div>
+          <div class="text-lg font-medium text-indigo-950">AI-Powered Student Insights</div>
+          <div id="insights-loading-step" class="text-xs text-gray-500">Analyzing records...</div>
+          <div class="text-[11px] text-gray-400">Powered by Agentforce</div>
         </div>
 
-        <div class="md:col-span-2">
-          <div class="bg-orange-50/40 border border-orange-100 p-5 rounded-lg text-xs space-y-3 shadow-sm h-full">
-            <div class="pb-2 text-gray-800 border-b border-orange-200/40 text-sm">
-              Bachelor of Technology (B.Tech.) in Mathematics and Computing
+        <!-- Loaded Insights Dashboard -->
+        <div id="insights-content" class="space-y-4 hidden">
+          <!-- Student Overview Card -->
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center gap-3 border-b border-gray-100 pb-3">
+              <span class="w-7 h-7 rounded bg-indigo-950 text-white !color-white flex items-center justify-center text-xs">🎓</span>
+              <div>
+                <div class="text-sm font-medium text-gray-800">Student Overview</div>
+                <div class="text-[11px] text-gray-400">Manipal Institute of Technology (MIT), Manipal</div>
+              </div>
             </div>
-            <div class="pt-1 flex items-center gap-1.5 text-orange-600">
-              <span>deishita.mitmpl2025@learner.manipal.edu</span>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+              <div><div class="text-[10px] text-gray-400">ACCOUNT TYPE</div><div class="text-gray-800 mt-0.5">Student</div></div>
+              <div><div class="text-[10px] text-gray-400">PROGRAM ENROLLED</div><div class="text-gray-800 mt-0.5">Bachelor of Technology (B.Tech.) in Mathematics and Computing</div></div>
+              <div><div class="text-[10px] text-gray-400">ADMISSION YEAR</div><div class="text-gray-800 mt-0.5">2025</div></div>
+              <div><div class="text-[10px] text-gray-400">CURRENT STATUS</div><div class="text-gray-800 mt-0.5">Regular</div></div>
+              <div><div class="text-[10px] text-gray-400">SUB-STATUS</div><div class="text-gray-800 mt-0.5">Provisional Student</div></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-gray-500 pt-2">
-              <div>Roll No. : A001</div>
-              <div>Admission Date: 01-07-2025</div>
-              <div>Total Terms: 8</div>
-              <div>Ongoing Semester: III</div>
-              <div>Program Code: 957</div>
-              <div>Expected Graduation Date: <span class="text-emerald-600 !color-emerald-600">23-05-2029</span></div>
+          </div>
+
+          <!-- Key Takeaways -->
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded bg-pink-600 text-white !color-white flex items-center justify-center text-xs">📋</span>
+              <span class="text-sm font-medium text-gray-800">Key Takeaways</span>
+            </div>
+            <div class="bg-pink-50/40 border border-pink-100 rounded-lg p-3.5 text-xs text-gray-600 leading-relaxed">
+              &lt;PERSON_0&gt;, your academic trend appears stable across the first three semesters. Your attendance is generally good, averaging in the mid to high 80s, with no low-attendance flags. You demonstrate strength through consistent participation and multiple advanced learner courses, with solid internal marks in programming and mathematics labs. You should aim to raise your SGPA toward 7.8+ by reinforcing fundamentals in core theory courses. Continue maintaining attendance above 90% where feasible and seek targeted support for topics that limited SGPA growth.
+            </div>
+          </div>
+
+          <!-- Academic Progress & Performance -->
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded bg-sky-600 text-white !color-white flex items-center justify-center text-xs">📈</span>
+                <span class="text-sm font-medium text-gray-800">Academic Progress & Performance</span>
+              </div>
+              <span class="text-sky-600 text-xs">↗</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+              <div><div class="text-[10px] text-gray-400">CURRENT SEMESTER</div><div class="text-gray-800 mt-0.5">3</div></div>
+              <div><div class="text-[10px] text-gray-400">EXPECTED GRADUATION</div><div class="text-gray-800 mt-0.5">23 May 2029</div></div>
+              <div><div class="text-[10px] text-gray-400">COMPLETION STATUS</div><div class="text-gray-800 mt-0.5">--</div></div>
+              <div><div class="text-[10px] text-gray-400">SGPA TREND</div><div class="text-gray-800 mt-0.5">Stable</div></div>
+            </div>
+          </div>
+
+          <!-- Course Engagement & Attendance -->
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded bg-emerald-600 text-white !color-white flex items-center justify-center text-xs">✓</span>
+                <span class="text-sm font-medium text-gray-800">Course Engagement & Attendance</span>
+              </div>
+              <span class="text-emerald-600 text-xs">✓</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-xs border-b border-gray-100 pb-3">
+              <div><div class="text-[10px] text-gray-400">COURSES TAKEN</div><div class="text-blue-600 underline mt-0.5">8</div></div>
+              <div><div class="text-[10px] text-gray-400">ATTENDANCE OVERVIEW</div><div class="text-gray-700 mt-0.5">Generally good attendance with minor concerns.</div></div>
+            </div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-wider">NOTABLE COURSES</div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white !color-white flex items-center justify-center text-[10px]">✓</span>
+                <div><div class="text-gray-800">CEM 2111 - CEM 2111 : ADVANCED PROGRAMMING LAB - (3)</div><div class="text-gray-500 text-[11px]">93% Attendance, Mid-term marks: 0.</div></div>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white !color-white flex items-center justify-center text-[10px]">✓</span>
+                <div><div class="text-gray-800">CES 2111 - CES 2111 : DATA STRUCTURES LAB - (2)</div><div class="text-gray-500 text-[11px]">100% Attendance, Mid-term marks: 3.</div></div>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white !color-white flex items-center justify-center text-[10px]">✓</span>
+                <div><div class="text-gray-800">SMM 2103 - SMM 2103 : ELEMENTARY NUMBER THEORY - (3)</div><div class="text-gray-500 text-[11px]">82% Attendance, Mid-term marks: 18.</div></div>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white !color-white flex items-center justify-center text-[10px]">✓</span>
+                <div><div class="text-gray-800">SMM 2101 - SMM 2101 : COMPUTATIONAL LINEAR ALGEBRA - (3)</div><div class="text-gray-500 text-[11px]">77% Attendance, Mid-term marks: 17.</div></div>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white !color-white flex items-center justify-center text-[10px]">✓</span>
+                <div><div class="text-gray-800">CEM 2101 - CEM 2101 : ADVANCED PROGRAMMING - (3)</div><div class="text-gray-500 text-[11px]">81% Attendance, Mid-term marks: 20.</div></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- VIEW 2: ACADEMICS HUB (ONGOING / COURSES ENROLLED / INTERNAL RESULT / RESULT) -->
+      <!-- ================= VIEW 2: PROFILE ================= -->
+      <div id="view-profile" class="space-y-5 hidden">
+        <!-- Top Profile Banner -->
+        <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full overflow-hidden border border-gray-300 bg-gray-100">
+              <img src="student.png" class="w-full h-full object-cover" alt="DJ" onerror="this.src='https://placehold.co/80x80?text=DJ'"/>
+            </div>
+            <div>
+              <div class="text-[11px] text-gray-400">Person Account</div>
+              <div class="text-base font-medium text-gray-800">JAIN DEISHITA JITENDRA</div>
+              <div class="flex flex-wrap gap-6 text-xs mt-1 text-gray-500">
+                <div><span class="text-gray-400">Enrollment ID:</span> 251090570001</div>
+                <div><span class="text-gray-400">Email:</span> deishita.mitmpl2025@learner...</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button onclick="showView('home')" class="border border-gray-300 rounded px-3 py-1.5 hover:bg-gray-50">Navigate to SLCM 1.0</button>
+            <button class="border border-gray-300 rounded px-3 py-1.5 hover:bg-gray-50">Documents and SOPs</button>
+          </div>
+        </div>
+
+        <!-- 3-Column Profile Body -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5 items-start">
+          <!-- Left Photo & Institute Card -->
+          <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm text-center space-y-3">
+            <div class="w-32 h-36 mx-auto border border-gray-200 overflow-hidden rounded bg-gray-50">
+              <img src="student.png" class="w-full h-full object-cover" alt="Student" onerror="this.src='https://placehold.co/150x180?text=Photo'"/>
+            </div>
+            <div>
+              <div class="text-xs text-gray-600">251090570001</div>
+              <div class="text-sm font-medium text-gray-800">JAIN DEISHITA JITENDRA</div>
+              <div class="mt-1.5"><span class="px-4 py-0.5 bg-emerald-600 text-white !color-white rounded-full text-xs">Regular</span></div>
+            </div>
+            <div class="text-left text-[11px] text-gray-600 border-t border-gray-100 pt-3 space-y-1.5">
+              <div class="text-[#f58220] !color-[#f58220] break-all">deishita.mitmpl2025@learner.manipal.edu</div>
+              <div><span class="text-gray-400">Institute Name:</span> Manipal Institute of Technology (MIT), Manipal</div>
+              <div><span class="text-gray-400">Program Details:</span> Bachelor of Technology (B.Tech.) in Mathematics and Computing</div>
+              <div><span class="text-gray-400">Ongoing Semester:</span> Semester III</div>
+              <div><span class="text-gray-400">Program Type:</span> BTech</div>
+              <div><span class="text-gray-400">Program Code:</span> 957</div>
+              <div><span class="text-gray-400">Date of Admission:</span> 23-05-2025</div>
+            </div>
+          </div>
+
+          <!-- Middle Detailed Accordion Sections -->
+          <div class="md:col-span-2 bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-5 text-xs">
+            <div class="flex gap-6 border-b border-gray-200 pb-2 text-xs">
+              <span class="border-b-2 orange-active pb-2">Student Details</span>
+              <span class="text-gray-400">Attachments</span>
+            </div>
+
+            <!-- Student Information -->
+            <div class="space-y-3">
+              <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Student Information</div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
+                <div><div class="text-[10px] text-gray-400">Name</div><div>JAIN DEISHITA JITENDRA</div></div>
+                <div><div class="text-[10px] text-gray-400">Status</div><div>Regular</div></div>
+                <div><div class="text-[10px] text-gray-400">Sub Status</div><div>Provisional Student</div></div>
+                <div><div class="text-[10px] text-gray-400">Name of Previous Institution</div><div>PRAKASH VIDYALAYA AND JUNIOR COLLEGE OF COMMERCE AND SCIENCE</div></div>
+                <div><div class="text-[10px] text-gray-400">Roll Number</div><div>A001</div></div>
+                <div><div class="text-[10px] text-gray-400">Enrollment ID</div><div>251090570001</div></div>
+                <div><div class="text-[10px] text-gray-400">Gender Identity</div><div>Female</div></div>
+                <div><div class="text-[10px] text-gray-400">Mother Tongue</div><div>Hindi</div></div>
+                <div><div class="text-[10px] text-gray-400">Category</div><div>General</div></div>
+                <div><div class="text-[10px] text-gray-400">Nationality</div><div>Indian</div></div>
+                <div><div class="text-[10px] text-gray-400">Religion</div><div>Hinduism</div></div>
+                <div><div class="text-[10px] text-gray-400">Date of Joining</div><div>23/05/2025</div></div>
+                <div><div class="text-[10px] text-gray-400">Admission Category</div><div>NRI</div></div>
+                <div><div class="text-[10px] text-gray-400">Admitted year</div><div>2,025</div></div>
+                <div><div class="text-[10px] text-gray-400">Current Semester</div><div>III</div></div>
+                <div><div class="text-[10px] text-gray-400">Graduation Expected Date</div><div>23/05/2029</div></div>
+                <div><div class="text-[10px] text-gray-400">Mentor Email</div><div class="break-all">shrinath.hadimani@manipal.edu</div></div>
+                <div><div class="text-[10px] text-gray-400">Account Currency</div><div>INR - Indian Rupee</div></div>
+              </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="space-y-3 border-t border-gray-100 pt-3">
+              <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Contact Information</div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
+                <div><div class="text-[10px] text-gray-400">Email</div><div class="text-blue-600 break-all">deishita.mitmpl2025@learner.manipal.edu</div></div>
+                <div><div class="text-[10px] text-gray-400">Alternate email address</div><div class="text-blue-600 break-all">deishita.mitmpl2025@learner.manipal.edu</div></div>
+              </div>
+            </div>
+
+            <!-- Identity Information -->
+            <div class="space-y-3 border-t border-gray-100 pt-3">
+              <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Identity Information</div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
+                <div><div class="text-[10px] text-gray-400">PAN card number</div><div>DCUPJ3475M</div></div>
+              </div>
+            </div>
+
+            <!-- Parents' Information -->
+            <div class="space-y-3 border-t border-gray-100 pt-3">
+              <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Parents' Information</div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
+                <div><div class="text-[10px] text-gray-400">Fathers Name</div><div>JITENDRA MAHENDRA JAIN</div></div>
+                <div><div class="text-[10px] text-gray-400">Father Email</div><div class="text-blue-600 break-all">jitendra1981@gmail.com</div></div>
+                <div><div class="text-[10px] text-gray-400">Sponsor Name</div><div>GAURAV PRAMOD GARG</div></div>
+                <div><div class="text-[10px] text-gray-400">Sponsor's Address</div><div>United Kingdom</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Student Clubs -->
+          <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">👥</span>
+              <span class="text-xs font-medium text-gray-800">Student Clubs</span>
+            </div>
+            <div class="divide-y divide-gray-100 text-xs">
+              <div class="py-2.5 flex items-center gap-2 text-gray-600"><span class="text-gray-400">›</span> Dr Shrinath Hadimani</div>
+              <div class="py-2.5 flex items-center gap-2 text-gray-600"><span class="text-gray-400">›</span> Vadraja Bhatta G R - Student Guardian</div>
+              <div class="py-2.5 flex items-center gap-2 text-gray-600"><span class="text-gray-400">›</span> Dr. Mahasweta Laskar - Student Guardian</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 3: SCHEDULE ================= -->
+      <div id="view-schedule" class="grid grid-cols-1 md:grid-cols-4 gap-5 hidden">
+        <div class="md:col-span-3 bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">📅</span>
+              <div>
+                <div class="text-[11px] text-gray-400">Calendar</div>
+                <div class="text-sm font-medium text-gray-800">6 December 2026–12 December 2026</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button class="border border-gray-300 rounded px-2 py-1">‹</button>
+              <button class="border border-gray-300 rounded px-2 py-1">›</button>
+              <button class="border border-gray-300 rounded px-3 py-1">Today</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-center text-[11px] border-collapse min-w-[540px]">
+              <thead>
+                <tr class="border-b border-gray-200 text-gray-500">
+                  <th class="py-2 w-14">GMT+5:30</th>
+                  <th class="py-2 border-l border-gray-100">SUN 6</th>
+                  <th class="py-2 border-l border-gray-100">MON 7</th>
+                  <th class="py-2 border-l border-gray-100">TUE 8</th>
+                  <th class="py-2 border-l border-gray-100">WED 9</th>
+                  <th class="py-2 border-l border-gray-100">THU 10</th>
+                  <th class="py-2 border-l border-gray-100">FRI 11</th>
+                  <th class="py-2 border-l border-gray-100 text-blue-600 font-medium">SAT 12</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 text-gray-400">
+                <tr class="h-12"><td class="text-right pr-2">12am</td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td></tr>
+                <tr class="h-12"><td class="text-right pr-2">1am</td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td></tr>
+                <tr class="h-12"><td class="text-right pr-2">2am</td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td></tr>
+                <tr class="h-12"><td class="text-right pr-2">3am</td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l border-t-2 border-t-red-500"></td></tr>
+                <tr class="h-12"><td class="text-right pr-2">4am</td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td></tr>
+                <tr class="h-12"><td class="text-right pr-2">5am</td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td><td class="border-l"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3 h-fit">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">📅</span>
+              <span class="text-xs font-medium text-gray-800">Schedule For the Day</span>
+            </div>
+            <span class="border border-gray-300 rounded px-2 py-0.5 text-[10px]">12-12-2026</span>
+          </div>
+          <div class="h-24 flex items-center justify-center text-xs text-gray-400">No events scheduled</div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 4: ACADEMICS HUB ================= -->
       <div id="view-academics" class="space-y-5 hidden">
-        <!-- Sub-Tab Navigation -->
         <div class="flex gap-7 text-[13px] whitespace-nowrap border-b border-gray-200 px-1 overflow-x-auto">
           <button id="acad-tab-ongoing" onclick="showAcademicTab('ongoing')" class="py-2.5 text-gray-500">Ongoing Semester</button>
           <button id="acad-tab-enrolled" onclick="showAcademicTab('enrolled')" class="py-2.5 text-gray-500">Courses Enrolled</button>
@@ -273,13 +601,34 @@
         </div>
 
         <!-- SUB-VIEW A: ONGOING SEMESTER -->
-        <div id="subview-ongoing" class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm hidden space-y-3">
-          <div class="flex items-center gap-3.5">
+        <div id="subview-ongoing" class="space-y-4 hidden">
+          <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex items-center gap-3.5">
             <span class="w-8 h-8 rounded bg-[#1d70b8] text-white !color-white flex items-center justify-center text-sm">🎓</span>
             <div>
-              <div class="text-xs text-gray-400">Progress Enrolled — Semester III</div>
+              <div class="text-xs text-gray-400">Progress & Grades</div>
               <div class="text-sm text-gray-800">Bachelor of Technology (B.Tech.) in Mathematics and Computing</div>
             </div>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm space-y-4 text-xs">
+            <div class="flex items-center gap-3 border-b border-gray-100 pb-3">
+              <span class="w-7 h-7 rounded bg-[#1d70b8] text-white !color-white flex items-center justify-center text-xs">👤</span>
+              <span class="font-medium text-gray-800">JAIN DEISHITA JITENDRA</span>
+            </div>
+            <div>
+              <span class="px-3 py-1 border border-gray-300 rounded text-gray-700">Current</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-700">
+              <div>Enrollment No: 251090570001</div>
+              <div>RollNo: A001</div>
+              <div>Academic Semester: III</div>
+            </div>
+          </div>
+
+          <div class="pt-1 text-xs space-y-1">
+            <div class="text-red-600 !color-red-600 font-medium">Note:</div>
+            <div class="text-red-600 !color-red-600">- You can now make your examination fee payments directly through SLcM 2.0.</div>
+            <div class="text-red-600 !color-red-600">- To view your payment history, transaction details, download payment receipts, or check pending payments, navigate to the Finance tab.</div>
           </div>
         </div>
 
@@ -392,7 +741,6 @@
           </div>
 
           <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
-            <!-- Left Sidebar -->
             <div class="space-y-3.5">
               <div>
                 <label class="text-[11px] text-gray-500 block mb-1.5">Select Semester</label>
@@ -405,31 +753,16 @@
               </div>
 
               <div class="space-y-3 text-xs pt-1">
-                <div class="flex justify-between">
-                  <span class="text-gray-700">Total Credits Earned: 66</span>
-                </div>
-                <div class="flex justify-between" id="row-credit-earned">
-                  <span class="text-gray-700">Credit Earned: <span id="overview-credit">22</span></span>
-                </div>
-                <div class="flex justify-between" id="row-sem-gpa">
-                  <span class="text-gray-700">GPA: <span id="overview-gpa">7.77</span></span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-700">CGPA: 7.52</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-700">Avg. Attendance:</span>
-                </div>
-                <div class="flex justify-between" id="row-sem-rank">
-                  <span class="text-gray-700">Semester Rank:</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-700">Overall Rank:</span>
-                </div>
+                <div><span class="text-gray-700">Total Credits Earned: 66</span></div>
+                <div id="row-credit-earned"><span class="text-gray-700">Credit Earned: <span id="overview-credit">22</span></span></div>
+                <div id="row-sem-gpa"><span class="text-gray-700">GPA: <span id="overview-gpa">7.77</span></span></div>
+                <div><span class="text-gray-700">CGPA: 7.52</span></div>
+                <div><span class="text-gray-700">Avg. Attendance:</span></div>
+                <div id="row-sem-rank"><span class="text-gray-700">Semester Rank:</span></div>
+                <div><span class="text-gray-700">Overall Rank:</span></div>
               </div>
             </div>
 
-            <!-- Right Table -->
             <div class="md:col-span-4 overflow-x-auto">
               <div class="grid grid-cols-4 text-left text-xs text-gray-500 border-b border-gray-200 py-2.5 px-3">
                 <div class="pr-2">Course Code <span class="float-right text-gray-400">⌄</span></div>
@@ -441,82 +774,207 @@
             </div>
           </div>
 
-          <!-- Red Note Banner -->
           <div class="pt-1 text-xs space-y-1">
             <div class="text-red-600 !color-red-600 font-medium">Note:</div>
             <div class="text-red-600 !color-red-600">- You can now make your examination fee payments directly through SLcM 2.0.</div>
+            <div class="text-red-600 !color-red-600">- To view your payment history, transaction details, download payment receipts, or check pending payments, navigate to the Finance tab.</div>
           </div>
         </div>
       </div>
 
-      <!-- VIEW 3: ATTENDANCE -->
-      <div id="view-attendance" class="space-y-4 hidden max-w-xl mx-auto">
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="flex flex-col gap-1">
-              <span class="text-base font-semibold text-gray-800 tracking-tight">Attendance Percentage</span>
-              <div class="flex">
-                <span id="attendance-pill-title" class="text-xs px-3 py-0.5 rounded-full border border-orange-300 text-orange-600 font-medium">Semester - III</span>
-              </div>
-            </div>
-            <select id="attendance-sem-select" onchange="renderAttendance(this.value)" class="bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none cursor-pointer shadow-sm">
-              <option value="sem3">Semester - III</option>
-              <option value="sem2">Semester - II</option>
-              <option value="sem1">Semester - I</option>
-            </select>
+      <!-- ================= VIEW 5: FINANCE ================= -->
+      <div id="view-finance" class="space-y-4 hidden">
+        <div class="text-xs text-gray-600 space-y-1">
+          <div class="underline cursor-pointer">WIRE Transfer Details upload</div>
+          <div class="underline cursor-pointer">Course Fee Offline Payment Instructions</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-32">
+            <div class="font-medium text-gray-800 border-b border-gray-100 pb-2">Total Fee</div>
+            <div class="h-20 flex items-center justify-center text-gray-500">No successful payments found.</div>
           </div>
-          <div class="text-xs text-gray-400 pt-1 flex items-center gap-2">
-            <span>Average Attendance</span>
-            <span class="text-orange-500 text-sm font-semibold">↗</span>
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-32">
+            <div class="font-medium text-gray-800 border-b border-gray-100 pb-2">Fee Payments</div>
+            <div class="h-20 flex items-center justify-center text-gray-500">No successful fee payments found.</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-32">
+            <div class="font-medium text-gray-800 border-b border-gray-100 pb-2">Unpaid Fee</div>
+            <div class="h-20 flex items-center justify-center text-gray-500">No fee demands in initiated status.</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-32">
+            <div class="font-medium text-gray-800 border-b border-gray-100 pb-2">Other Transactions</div>
+            <div class="h-20 flex items-center justify-center text-gray-500">No transactions available</div>
           </div>
         </div>
-        
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden divide-y divide-gray-100" id="attendance-list"></div>
       </div>
 
-      <!-- VIEW 4: SCHEDULE -->
-      <div id="view-schedule" class="bg-white border border-gray-200 p-6 rounded-lg text-center hidden">
-        <p class="text-sm text-gray-500">Timetable details are systematically initialized for the upcoming academic week cycle.</p>
-      </div>
-
-      <!-- VIEW 5: INSIGHTS & FINANCE -->
-      <div id="view-insights" class="bg-white border border-gray-200 p-6 rounded-lg text-center hidden">
-        <p class="text-sm text-gray-500">Academic performance insights and GPA analytics are up to date for Semester III.</p>
-      </div>
-
-      <div id="view-finance" class="bg-white border border-gray-200 p-6 rounded-lg text-center hidden">
-        <p class="text-sm text-gray-500">No pending tuition or examination fee dues for the 2026–2027 academic session.</p>
-      </div>
-
-      <!-- VIEW 6: APPLICATIONS -->
-      <div id="view-applications" class="space-y-5 hidden max-w-xl mx-auto">
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-          <h3 class="text-sm font-semibold text-gray-800 tracking-tight mb-4 flex items-center gap-2">
-            <span class="w-5 h-5 rounded bg-blue-500 text-white flex items-center justify-center text-[10px]">⠿</span> Available Applications
-          </h3>
-          <p class="text-xs text-gray-400 py-2">No open applications currently.</p>
+      <!-- ================= VIEW 6: APPLICATIONS ================= -->
+      <div id="view-applications" class="space-y-4 hidden">
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+            <span class="w-6 h-6 rounded bg-[#1d70b8] text-white !color-white flex items-center justify-center text-xs">⠿</span> Available Applications
+          </div>
+          <button class="bg-[#f58220] text-white !color-white text-xs px-4 py-2 rounded shadow-sm">Apply for SSR</button>
         </div>
 
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-          <h3 class="text-sm font-semibold text-gray-800 tracking-tight mb-4 flex items-center gap-2">
-            <span class="w-5 h-5 rounded bg-emerald-500 text-white flex items-center justify-center text-[10px]">📋</span> Your Applications
-          </h3>
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+            <span class="w-6 h-6 rounded bg-emerald-600 text-white !color-white flex items-center justify-center text-xs">📋</span> Your Applications
+          </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="border-b border-gray-100 text-[10px] text-gray-400 uppercase tracking-wider">
-                  <th class="pb-2 font-normal">Application Number ▾</th>
-                  <th class="pb-2 font-normal">Application Type ▾</th>
-                  <th class="pb-2 font-normal">Applied Date ▾</th>
-                  <th class="pb-2 font-normal">Application Status ▾</th>
+                <tr class="border-b border-gray-200 text-gray-400">
+                  <th class="py-2 font-normal">Application Number ▾</th>
+                  <th class="py-2 font-normal">Application Type ▾</th>
+                  <th class="py-2 font-normal">Applied Date ▾</th>
+                  <th class="py-2 font-normal">Application Status ▾</th>
                 </tr>
               </thead>
-              <tbody class="text-xs divide-y divide-gray-50">
+              <tbody class="divide-y divide-gray-100">
                 <tr>
-                  <td class="py-3 text-orange-600 font-medium font-mono">IA-00000109...</td>
+                  <td class="py-3 text-[#f58220] !color-[#f58220] font-mono">IA-0000010903</td>
                   <td class="py-3 text-gray-700">Branch Change</td>
-                  <td class="py-3 text-gray-500">13-Mar-2026</td>
-                  <td class="py-3 text-emerald-600 font-medium">Approved By Parent</td>
+                  <td class="py-3 text-gray-600">13-Mar-2026</td>
+                  <td class="py-3 text-gray-700">Approved By Parent</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-2 text-xs">
+          <div class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+            <span class="w-6 h-6 rounded bg-sky-600 text-white !color-white flex items-center justify-center text-xs">🛒</span> Open Fee Cart
+          </div>
+          <div class="text-gray-500 pt-1">No open fee cart currently.</div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 7: ATTENDANCE (FULL TABLE) ================= -->
+      <div id="view-attendance" class="space-y-4 hidden">
+        <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-sm">📖</span>
+            <div>
+              <div class="text-gray-400">Name</div>
+              <div class="text-gray-800">JAIN DEISHITA JITENDRA</div>
+            </div>
+          </div>
+          <div><div class="text-gray-400">Enrollment Number</div><div class="text-gray-800">251090570001</div></div>
+          <div><div class="text-gray-400">Current Semester</div><div class="text-gray-800">III</div></div>
+          <button class="bg-[#f58220] text-white !color-white px-4 py-2 rounded text-xs">Get Attendance Report</button>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-4">
+              <div>
+                <label class="text-[11px] text-gray-500 block mb-1">Select Semester</label>
+                <select id="attendance-sem-select" onchange="renderAttendance(this.value)" class="border border-gray-300 rounded px-3 py-1.5 bg-white">
+                  <option value="sem3" selected>Semester III</option>
+                  <option value="sem2">Semester II</option>
+                  <option value="sem1">Semester I</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] text-gray-500 block mb-1">Select Academic Year</label>
+                <select id="attendance-year-select" class="border border-gray-300 rounded px-3 py-1.5 bg-white">
+                  <option>2026-2027</option>
+                  <option>2025-2026</option>
+                </select>
+              </div>
+            </div>
+            <div class="text-gray-600">Average Attendance: 0.00%</div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-gray-200 text-gray-500">
+                  <th class="py-2.5 px-3 font-normal">Course Name</th>
+                  <th class="py-2.5 px-3 font-normal border-l border-gray-200">Course Code</th>
+                  <th class="py-2.5 px-3 font-normal border-l border-gray-200">Roll Number</th>
+                  <th class="py-2.5 px-3 font-normal border-l border-gray-200">Total Classes</th>
+                  <th class="py-2.5 px-3 font-normal border-l border-gray-200">Present</th>
+                  <th class="py-2.5 px-3 font-normal border-l border-gray-200">Absent</th>
+                  <th class="py-2.5 px-3 font-normal border-l border-gray-200">Attendance Percentage</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-tbody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 8: ACADEMIC CALENDAR ================= -->
+      <div id="view-calendar" class="space-y-4 hidden">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+            <span class="w-7 h-7 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">📅</span> Academic Calendar
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-[#f58220] text-white !color-white px-4 py-2 rounded text-xs uppercase font-medium">ODD SEMESTER JULY - DECEMBER 2026</span>
+            <button class="border border-gray-300 rounded p-2 text-xs">⇩</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm grid grid-cols-1 md:grid-cols-5 gap-5 items-start text-xs">
+          <div class="space-y-3">
+            <div>
+              <label class="text-[11px] text-gray-500 block mb-1">Select Year</label>
+              <select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>2026</option></select>
+            </div>
+            <div>
+              <label class="text-[11px] text-gray-500 block mb-1">Select Month</label>
+              <select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>December</option></select>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-200 text-xs min-w-[600px]">
+              <tbody class="divide-y divide-gray-200">
+                <tr class="h-20 align-top">
+                  <td class="p-2 border-r w-1/5"><b>1 Tuesday</b></td>
+                  <td class="p-2 border-r w-1/5"><b>8 Tuesday</b></td>
+                  <td class="p-2 border-r w-1/5 bg-orange-200/70"><b>15 Tuesday</b><div class="text-[10px] mt-1">Last Date to Register for Makeup Exams</div></td>
+                  <td class="p-2 border-r w-1/5"><b>22 Tuesday</b></td>
+                  <td class="p-2 w-1/5 bg-orange-200/70"><b>29 Tuesday</b><div class="text-[10px] mt-1">Last Date for Re-registering Lower Semester Courses (III/V) Semester B. Tech., II ...</div></td>
+                </tr>
+                <tr class="h-20 align-top">
+                  <td class="p-2 border-r"><b>2 Wednesday</b><div class="text-[10px] mt-1">Answer Script View (Round 1)</div></td>
+                  <td class="p-2 border-r"><b>9 Wednesday</b></td>
+                  <td class="p-2 border-r"><b>16 Wednesday</b></td>
+                  <td class="p-2 border-r"><b>23 Wednesday</b></td>
+                  <td class="p-2"><b>30 Wednesday</b></td>
+                </tr>
+                <tr class="h-20 align-top">
+                  <td class="p-2 border-r"><b>3 Thursday</b><div class="text-[10px] mt-1">Answer Script View (Round 1)</div></td>
+                  <td class="p-2 border-r"><b>10 Thursday</b></td>
+                  <td class="p-2 border-r"><b>17 Thursday</b></td>
+                  <td class="p-2 border-r bg-orange-200/70"><b>24 Thursday</b><div class="text-[10px] mt-1">Re-registration of lower semester courses starts (III/V) Semester B. Tech., II ...</div></td>
+                  <td class="p-2 bg-orange-200/70"><b>31 Thursday</b><div class="text-[10px] mt-1">Last Date to submit SWAYAM-NPTEL Course Completion Certificates of July-Nov 2026 session</div></td>
+                </tr>
+                <tr class="h-20 align-top">
+                  <td class="p-2 border-r"><b>4 Friday</b><div class="text-[10px] mt-1">Answer Script View (Round 1)</div></td>
+                  <td class="p-2 border-r"><b>11 Friday</b></td>
+                  <td class="p-2 border-r bg-orange-200/70"><b>18 Friday</b><div class="text-[10px] mt-1">Makeup Exams Start</div></td>
+                  <td class="p-2 border-r bg-pink-200/70"><b>25 Friday</b><div class="text-[10px] mt-1">Christmas</div></td>
+                  <td class="p-2"></td>
+                </tr>
+                <tr class="h-20 align-top">
+                  <td class="p-2 border-r"><b>5 Saturday</b><div class="text-[10px] mt-1">Answer Script View (Round 2)</div></td>
+                  <td class="p-2 border-r"><b>12 Saturday</b><div class="text-[10px] mt-1">End Semester Exam Results</div></td>
+                  <td class="p-2 border-r bg-pink-200/70"><b>19 Saturday</b><div class="text-[10px] mt-1">Holiday</div></td>
+                  <td class="p-2 border-r"><b>26 Saturday</b></td>
+                  <td class="p-2"></td>
+                </tr>
+                <tr class="h-20 align-top">
+                  <td class="p-2 border-r"><b>6 Sunday</b></td>
+                  <td class="p-2 border-r bg-orange-200/70"><b>13 Sunday</b><div class="text-[10px] mt-1">Registration for Makeup Exams Start</div></td>
+                  <td class="p-2 border-r"><b>20 Sunday</b></td>
+                  <td class="p-2 border-r"><b>27 Sunday</b></td>
+                  <td class="p-2"></td>
                 </tr>
               </tbody>
             </table>
@@ -524,108 +982,125 @@
         </div>
       </div>
 
-      <!-- VIEW 7: SUPPORT REQUEST -->
-      <div id="view-support" class="space-y-4 hidden max-w-xl mx-auto">
+      <!-- ================= VIEW 9: STUDENT SUCCESS ================= -->
+      <div id="view-success" class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4 hidden text-xs">
+        <div class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+          <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">🎓</span> Student Success
+        </div>
+        <div class="flex gap-6 border-b border-gray-200 pb-2">
+          <span class="border-b-2 orange-active pb-2">Discover Student Clubs</span>
+          <span class="text-gray-400">Techshila</span>
+          <span class="text-gray-400">Enrolled</span>
+          <span class="text-gray-400">Student Aid</span>
+          <span class="text-gray-400">International Programs</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div><label class="text-[11px] text-gray-500 block mb-1">Type</label><select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>Technical</option></select></div>
+          <div><label class="text-[11px] text-gray-500 block mb-1">Category</label><select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>All</option></select></div>
+          <div><input type="text" placeholder="Search Programs" class="w-full border border-gray-300 rounded px-3 py-1.5"/></div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 max-w-sm space-y-2">
+          <div class="text-gray-600 space-y-1">
+            <div>Type:</div>
+            <div>Category:</div>
+            <div>Start Date:</div>
+            <div>End Date:</div>
+            <div>Status:</div>
+          </div>
+          <button class="w-full bg-[#f58220] text-white !color-white py-2 rounded">Enroll</button>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 10: PLACEMENT DRIVES ================= -->
+      <div id="view-placement" class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3 hidden text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-indigo-900 text-white !color-white flex items-center justify-center text-xs">💼</span>
+          <div>
+            <div class="text-sm font-medium text-gray-800">Placement Drives</div>
+            <div class="text-gray-400 text-[11px]">Check upcoming Placement Drives here</div>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 space-y-2">
+          <div class="font-medium text-gray-800">Placement Details</div>
+          <div class="text-gray-500">No Placement drives available yet</div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 11: SUPPORT REQUEST ================= -->
+      <div id="view-support" class="space-y-4 hidden max-w-2xl mx-auto text-xs">
         <div class="flex justify-between items-start">
           <div>
-            <h2 class="text-xl font-semibold text-gray-800 tracking-tight">Student Support Request</h2>
-            <p class="text-xs text-gray-400 mt-0.5">Raise a Support Request here</p>
+            <h2 class="text-lg font-medium text-gray-800">Student Support Request</h2>
+            <p class="text-gray-400">Raise a Support Request here</p>
           </div>
-          <button class="bg-[#f28e2b] text-white text-xs px-4 py-1.5 rounded-lg shadow-sm font-medium hover:bg-orange-500 transition !color-white">New</button>
+          <button class="bg-[#f58220] text-white !color-white px-4 py-1.5 rounded">New</button>
         </div>
-
-        <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-col gap-3 text-xs text-gray-500">
-          <div><span class="text-gray-400 font-medium">Sort by :</span> Last Updated</div>
-          <div class="flex flex-col gap-1">
-            <label class="text-[10px] text-gray-400 uppercase">Filter by Category:</label>
-            <select class="border rounded-lg p-2 bg-gray-50/50 focus:outline-none text-xs w-full sm:w-48">
-              <option>All</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
-          <div>
-            <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Subject</span>
-            <span class="text-sm font-semibold text-gray-800 tracking-tight">Attendance Condonation-Institute Representation</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-4 text-xs">
-            <div>
-              <span class="text-gray-400 block text-[10px] uppercase">Case ID</span>
-              <span class="font-medium text-gray-800 font-mono">00006572</span>
-            </div>
-            <div>
-              <span class="text-gray-400 block text-[10px] uppercase">Category</span>
-              <span class="font-medium text-gray-800">Attendance Condonation</span>
-            </div>
-            <div>
-              <span class="text-gray-400 block text-[10px] uppercase">Last Updated</span>
-              <span class="font-medium text-gray-800">25 Apr 2026</span>
-            </div>
-            <div>
-              <span class="text-gray-400 block text-[10px] uppercase">Status</span>
-              <div class="mt-0.5"><span class="px-3 py-0.5 bg-gray-100 rounded-full text-gray-500 font-medium text-[11px]">Approved</span></div>
-            </div>
-          </div>
-
-          <div class="border-t border-gray-100 pt-3">
-            <button class="text-orange-500 text-xs font-medium hover:underline">View Details</button>
-          </div>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3 text-xs">
-          <div class="flex justify-between items-center border-b pb-2">
-            <span class="font-medium text-gray-800">Quick Links</span>
-            <button class="border border-orange-300 text-orange-600 px-3 py-1 rounded-lg text-[11px]">Need Help</button>
-          </div>
-          <div class="space-y-1.5 text-gray-500 font-mono">
-            <div>Call: +91 820 2922035</div>
-            <div>Email: dsa.mahe@manipal.edu</div>
+        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="text-sm font-medium text-gray-800">Attendance Condonation-Institute Representation</div>
+          <div class="grid grid-cols-2 gap-3 text-gray-600">
+            <div>Case ID: 00006572</div>
+            <div>Category: Attendance Condonation</div>
+            <div>Last Updated: 25 Apr 2026</div>
+            <div>Status: <span class="px-2.5 py-0.5 bg-gray-100 rounded-full">Approved</span></div>
           </div>
         </div>
       </div>
 
-      <!-- VIEW 8: ACADEMIC CALENDAR -->
-      <div id="view-calendar" class="space-y-4 hidden max-w-xl mx-auto">
-        <h2 class="text-base font-semibold text-gray-800 tracking-tight flex items-center gap-2">
-          <span class="w-5 h-5 rounded bg-orange-500 text-white flex items-center justify-center text-[10px]">📅</span> Academic Calendar
-        </h2>
-
-        <div class="bg-[#f28e2b] text-white p-3.5 rounded-xl flex justify-between items-center shadow-sm !color-white">
-          <span class="text-xs font-semibold uppercase tracking-wider !color-white">Odd Semester July - November 2026</span>
-          <span class="text-sm font-bold cursor-pointer !color-white">⇩</span>
+      <!-- ================= VIEW 12: FEEDBACK (SURVEY INVITATIONS) ================= -->
+      <div id="view-feedback" class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4 hidden text-xs">
+        <div class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+          <span class="w-7 h-7 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">💬</span> Survey Invitations
         </div>
-
-        <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm grid grid-cols-2 gap-3">
-          <select class="border rounded p-1.5 text-xs bg-gray-50/50 focus:outline-none text-gray-400" disabled><option>S...</option></select>
-          <select class="border rounded p-1.5 text-xs bg-gray-50/50 focus:outline-none text-gray-400" disabled><option>S...</option></select>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+          <div><label class="text-[11px] text-gray-500 block mb-1">Semester</label><select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>Select an Option</option></select></div>
+          <div><label class="text-[11px] text-gray-500 block mb-1">Feedback Type</label><select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>Select an Option</option></select></div>
+          <div><label class="text-[11px] text-gray-500 block mb-1">Feedback Status</label><select class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white"><option>Select an Option</option></select></div>
+          <div class="flex justify-end"><button class="border border-gray-300 rounded px-3 py-1.5">Reset Filters</button></div>
         </div>
-
-        <div class="bg-white border border-gray-200 rounded-xl p-8 text-center shadow-sm space-y-6">
-          <div class="w-full flex justify-center">
-            <div class="relative w-40 h-24 border-b border-sky-200 flex items-end justify-center">
-              <span class="text-4xl text-sky-200 mb-2">🌵</span>
-              <span class="text-2xl text-amber-200 absolute right-4 top-2">☀️</span>
-            </div>
-          </div>
-          <div class="bg-orange-50/50 border border-orange-100 p-4 rounded-xl">
-            <p class="text-xs font-medium text-gray-700 leading-normal">Calendar not uploaded yet.</p>
-            <p class="text-[11px] text-gray-400 mt-1 leading-normal">Please contact your administrator for more details.</p>
-          </div>
+        <div class="overflow-x-auto border-t border-gray-200 pt-2">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-500">
+                <th class="py-2 font-normal">Course Name</th>
+                <th class="py-2 font-normal">Faculty Name</th>
+                <th class="py-2 font-normal">Feedback Type</th>
+                <th class="py-2 font-normal">Semester</th>
+                <th class="py-2 font-normal">Status</th>
+                <th class="py-2 font-normal">Feedback URL</th>
+              </tr>
+            </thead>
+          </table>
+          <div class="py-8 text-center text-gray-400">No records to display</div>
         </div>
-      </div>
-
-      <!-- VIEW 9: FEEDBACK -->
-      <div id="view-feedback" class="bg-white border border-gray-200 p-6 rounded-lg text-center hidden">
-        <p class="text-sm text-gray-500">Official mid-semester course instructor evaluations are currently locked.</p>
       </div>
 
     </main>
   </div>
 
-  <footer class="bg-orange-50/60 p-4 text-center text-[11px] border-t border-orange-100/40 w-full mt-12">
-    <p>Welcome to the MAHE Student Portal!</p>
+  <!-- Rich Footer from Recording -->
+  <footer class="bg-[#faf6ee] border-t border-orange-100 px-6 py-5 text-xs mt-12">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <div class="space-y-1.5">
+        <div class="font-medium text-gray-800">Welcome to the MAHE Student Portal!</div>
+        <p class="text-[11px] text-gray-500 leading-relaxed">Here, you can conveniently access attendance records, register for exams, view the academic calendar, and explore additional features tailored to enhance your academic journey!</p>
+      </div>
+      <div class="space-y-2 md:text-center">
+        <div class="font-medium text-gray-800">Follow us on social media!</div>
+        <div class="flex md:justify-center gap-2 text-xs">
+          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">𝕏</span>
+          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">f</span>
+          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">◎</span>
+          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">in</span>
+          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">▶</span>
+        </div>
+      </div>
+      <div class="space-y-1 text-[11px] text-gray-600">
+        <div class="font-medium text-gray-800 text-xs">Contact us</div>
+        <div>Address: Manipal Academy of Higher Education</div>
+        <div>Administrative Block, Madhav Nagar,Manipal, Karnataka,</div>
+        <div>India - 576104</div>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -679,7 +1154,7 @@
       filtered.forEach(item => {
         const badge = item.isNew ? `<span class="ml-1.5 px-1.5 py-0.5 text-[9px] font-bold bg-sky-600 text-white !color-white rounded">NEW</span>` : "";
         container.innerHTML += `
-          <div class="bg-white border border-gray-200/80 rounded-md px-3.5 py-2.5 text-xs text-gray-700 flex items-center gap-2.5 shadow-2xs hover:border-orange-200 transition cursor-pointer">
+          <div class="bg-white border border-gray-200/80 rounded-md px-3.5 py-2.5 text-xs text-gray-700 flex items-center gap-2.5 hover:border-orange-200 transition cursor-pointer">
             <span class="text-gray-400 font-bold">›</span>
             <span>${item.title}${badge}</span>
           </div>
@@ -691,47 +1166,64 @@
       sem1: {
         gpa: "7.10", credits: 22,
         subjects: [
-          { code: "HUM 1072", name: "HUMAN RIGHTS AND CONSTITUTION", internal: "", ca: "", mta: "", grade: "S", type: "Theory", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "HUM 1072", fullName: "HUMAN RIGHTS AND CONSTITUTION", att: "100.00" },
-          { code: "IPE 1071", name: "UNIVERSAL HUMAN VALUES AND PROFESSIONAL ETHICS", internal: "", ca: "", mta: "", grade: "S", type: "Theory", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "IPE 1071", fullName: "UNIVERSAL HUMAN VALUES AND PROFESSIONAL ETHICS", att: "100.00" },
-          { code: "CSS 1001", name: "PROGRAMMING FOR PROBLEM SOLVING", internal: 30, ca: 18, mta: 12, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1001", fullName: "PROGRAMMING FOR PROBLEM SOLVING", att: "84.21" },
-          { code: "MAT 1103", name: "Computational Mathematics-I", internal: 30, ca: 17, mta: 13, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2025 - 2026", fullCode: "MAT 1103", fullName: "Computational Mathematics-I", att: "81.48" },
-          { code: "IPE 4302", name: "CREATIVITY, PROBLEM SOLVING AND INNOVATION", internal: "", ca: "", mta: "", grade: "S", type: "Theory", cls: "Open Elective", cr: 3, internalCr: 0, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "IPE 4302", fullName: "CREATIVITY, PROBLEM SOLVING AND INNOVATION", att: "0.00", hideInResult: true },
-          { code: "MME 1022", name: "COMPUTER AIDED ENGINEERING GRAPHICS", internal: 45, ca: 45, mta: 0, grade: "B", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1022", fullName: "COMPUTER AIDED ENGINEERING GRAPHICS", att: "84.62" },
-          { code: "CSS 1021", name: "PROGRAMMING FOR PROBLEM SOLVING LAB", internal: 49, ca: 49, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1021", fullName: "PROGRAMMING FOR PROBLEM SOLVING LAB", att: "92.86" },
-          { code: "CHM 1003", name: "Applied Chemistry for Engineers", internal: 37, ca: 18, mta: 19, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CHM 1003", fullName: "Applied Chemistry for Engineers", att: "82.86" },
-          { code: "ELE 1003", name: "Fundamentals of Electrical Engineering", internal: 21, ca: 13, mta: 8, grade: "D", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "ELE 1003", fullName: "Fundamentals of Electrical Engineering", att: "87.50" },
-          { code: "CIV 1004", name: "ENVIRONMENTAL STUDIES", internal: 40, ca: 20, mta: 20, grade: "A", type: "Theory", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "CIV 1004", fullName: "ENVIRONMENTAL STUDIES", att: "77.78" },
-          { code: "CIV 1003", name: "ENGINEERING MECHANICS AND SMART BUILDINGS", internal: 39, ca: 17, mta: 22, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CIV 1003", fullName: "ENGINEERING MECHANICS AND SMART BUILDINGS", att: "87.80" }
+          { code: "HUM 1072", name: "HUMAN RIGHTS AND CONSTITUTION", internal: "", ca: "", mta: "", grade: "S", type: "Theory", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "HUM 1072", fullName: "HUMAN RIGHTS AND CONSTITUTION", totalCls: 14, present: 12, absent: 2, att: "85.71" },
+          { code: "IPE 1071", name: "UNIVERSAL HUMAN VALUES AND PROFESSIONAL ETHICS", internal: "", ca: "", mta: "", grade: "S", type: "Theory", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "IPE 1071", fullName: "UNIVERSAL HUMAN VALUES AND PROFESSIONAL ETHICS", totalCls: 14, present: 12, absent: 2, att: "85.71" },
+          { code: "CSS 1001", name: "PROGRAMMING FOR PROBLEM SOLVING", internal: 30, ca: 18, mta: 12, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1001", fullName: "PROGRAMMING FOR PROBLEM SOLVING", totalCls: 38, present: 32, absent: 6, att: "84.21" },
+          { code: "MAT 1103", name: "Computational Mathematics-I", internal: 30, ca: 17, mta: 13, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2025 - 2026", fullCode: "MAT 1103", fullName: "Computational Mathematics-I", totalCls: 54, present: 44, absent: 10, att: "81.48" },
+          { code: "IPE 4302", name: "CREATIVITY, PROBLEM SOLVING AND INNOVATION", internal: "", ca: "", mta: "", grade: "S", type: "Theory", cls: "Open Elective", cr: 3, internalCr: 0, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "IPE 4302", fullName: "CREATIVITY, PROBLEM SOLVING AND INNOVATION", totalCls: 0, present: 0, absent: 0, att: "0.00", hideInResult: true },
+          { code: "MME 1022", name: "COMPUTER AIDED ENGINEERING GRAPHICS", internal: 45, ca: 45, mta: 0, grade: "B", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1022", fullName: "COMPUTER AIDED ENGINEERING GRAPHICS", totalCls: 13, present: 11, absent: 2, att: "84.62" },
+          { code: "CSS 1021", name: "PROGRAMMING FOR PROBLEM SOLVING LAB", internal: 49, ca: 49, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1021", fullName: "PROGRAMMING FOR PROBLEM SOLVING LAB", totalCls: 14, present: 13, absent: 1, att: "92.86" },
+          { code: "CHM 1003", name: "Applied Chemistry for Engineers", internal: 37, ca: 18, mta: 19, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CHM 1003", fullName: "Applied Chemistry for Engineers", totalCls: 35, present: 29, absent: 6, att: "82.86" },
+          { code: "ELE 1003", name: "Fundamentals of Electrical Engineering", internal: 21, ca: 13, mta: 8, grade: "D", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "ELE 1003", fullName: "Fundamentals of Electrical Engineering", totalCls: 40, present: 35, absent: 5, att: "87.50" },
+          { code: "CIV 1004", name: "ENVIRONMENTAL STUDIES", internal: 40, ca: 20, mta: 20, grade: "A", type: "Theory", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "CIV 1004", fullName: "ENVIRONMENTAL STUDIES", totalCls: 27, present: 21, absent: 6, att: "77.78" },
+          { code: "CIV 1003", name: "ENGINEERING MECHANICS AND SMART BUILDINGS", internal: 39, ca: 17, mta: 22, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CIV 1003", fullName: "ENGINEERING MECHANICS AND SMART BUILDINGS", totalCls: 41, present: 36, absent: 5, att: "87.80" }
         ]
       },
       sem2: {
         gpa: "7.70", credits: 22,
         subjects: [
-          { code: "HUM 1071", name: "COMMUNICATION SKILLS IN ENGLISH", internal: 36, ca: 16, mta: 20, grade: "A", type: "Theory", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "HUM 1071", fullName: "COMMUNICATION SKILLS IN ENGLISH", att: "83.33" },
-          { code: "MME 1021", name: "WORKSHOP PRACTICE", internal: 79, ca: 79, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1021", fullName: "MME 1021 : WORKSHOP PRACTICE", att: "92.86" },
-          { code: "PHY 1003", name: "APPLIED PHYSICS FOR ENGINEERS", internal: 32, ca: 18, mta: 14, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "PHY 1003", fullName: "PHY 1003 : APPLIED PHYSICS FOR ENGINEERS", att: "77.50" },
-          { code: "MME 1003", name: "FUNDAMENTALS OF MECHANICAL ENGINEERING", internal: 41, ca: 22, mta: 19, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1003", fullName: "MME 1003 : FUNDAMENTALS OF MECHANICAL ENGINEERING", att: "79.49" },
-          { code: "ECE 1003", name: "FUNDAMENTALS OF ELECTRONICS", internal: 24, ca: 14, mta: 10, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "ECE 1003", fullName: "FUNDAMENTALS OF ELECTRONICS", att: "75.68" },
-          { code: "CSS 1002", name: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING", internal: 27, ca: 15, mta: 12, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1002", fullName: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING", att: "83.78" },
-          { code: "MAT 1203", name: "COMPUTATIONAL MATHEMATICS - II", internal: 26, ca: 14, mta: 12, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2025 - 2026", fullCode: "MAT 1203", fullName: "COMPUTATIONAL MATHEMATICS - II", att: "76.92" },
-          { code: "CSS 1023", name: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING LAB", internal: 54, ca: 54, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1023", fullName: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING LAB", att: "85.71" },
-          { code: "CSS 1022", name: "DATA VISUALISATION", internal: 46, ca: 46, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1022", fullName: "DATA VISUALISATION", att: "92.31" }
+          { code: "HUM 1071", name: "COMMUNICATION SKILLS IN ENGLISH", internal: 36, ca: 16, mta: 20, grade: "A", type: "Theory", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "HUM 1071", fullName: "COMMUNICATION SKILLS IN ENGLISH", totalCls: 24, present: 20, absent: 4, att: "83.33" },
+          { code: "MME 1021", name: "WORKSHOP PRACTICE", internal: 79, ca: 79, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1021", fullName: "MME 1021 : WORKSHOP PRACTICE", totalCls: 14, present: 13, absent: 1, att: "92.86" },
+          { code: "PHY 1003", name: "APPLIED PHYSICS FOR ENGINEERS", internal: 32, ca: 18, mta: 14, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "PHY 1003", fullName: "PHY 1003 : APPLIED PHYSICS FOR ENGINEERS", totalCls: 40, present: 31, absent: 9, att: "77.50" },
+          { code: "MME 1003", name: "FUNDAMENTALS OF MECHANICAL ENGINEERING", internal: 41, ca: 22, mta: 19, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1003", fullName: "MME 1003 : FUNDAMENTALS OF MECHANICAL ENGINEERING", totalCls: 39, present: 31, absent: 8, att: "79.49" },
+          { code: "ECE 1003", name: "FUNDAMENTALS OF ELECTRONICS", internal: 24, ca: 14, mta: 10, grade: "C", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "ECE 1003", fullName: "FUNDAMENTALS OF ELECTRONICS", totalCls: 37, present: 28, absent: 9, att: "75.68" },
+          { code: "CSS 1002", name: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING", internal: 27, ca: 15, mta: 12, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1002", fullName: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING", totalCls: 37, present: 31, absent: 6, att: "83.78" },
+          { code: "MAT 1203", name: "COMPUTATIONAL MATHEMATICS - II", internal: 26, ca: 14, mta: 12, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2025 - 2026", fullCode: "MAT 1203", fullName: "COMPUTATIONAL MATHEMATICS - II", totalCls: 52, present: 40, absent: 12, att: "76.92" },
+          { code: "CSS 1023", name: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING LAB", internal: 54, ca: 54, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1023", fullName: "INTRODUCTION TO OBJECT ORIENTED PROGRAMMING LAB", totalCls: 14, present: 12, absent: 2, att: "85.71" },
+          { code: "CSS 1022", name: "DATA VISUALISATION", internal: 46, ca: 46, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "CSS 1022", fullName: "DATA VISUALISATION", totalCls: 26, present: 24, absent: 2, att: "92.31" }
         ]
       },
       sem3: {
         gpa: "7.77", credits: 22,
         subjects: [
-          { code: "CEM 2101", name: "ADVANCED PROGRAMMING", internal: 36, ca: 20, mta: 16, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2101", fullName: "ADVANCED PROGRAMMING", att: "85.00" },
-          { code: "SMM 2104", name: "DISCRETE MATHEMATICS", internal: 32, ca: 18, mta: 14, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2104", fullName: "DISCRETE MATHEMATICS", att: "84.00" },
-          { code: "SMM 2102", name: "PROBABILITY AND STOCHASTIC PROCESS", internal: 26, ca: 14, mta: 12, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2102", fullName: "PROBABILITY AND STOCHASTIC PROCESS", att: "80.00" },
-          { code: "SMM 2101", name: "COMPUTATIONAL LINEAR ALGEBRA", internal: 37, ca: 21, mta: 16, grade: "B", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2101", fullName: "COMPUTATIONAL LINEAR ALGEBRA", att: "86.00" },
-          { code: "SMM 2103", name: "ELEMENTARY NUMBER THEORY", internal: 38, ca: 20, mta: 18, grade: "A", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2103", fullName: "ELEMENTARY NUMBER THEORY", att: "88.00" },
-          { code: "CES 2101", name: "DATA STRUCTURES", internal: 31, ca: 17, mta: 14, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2101", fullName: "DATA STRUCTURES", att: "78.00" },
-          { code: "CES 2111", name: "DATA STRUCTURES LAB", internal: 36, ca: 36, mta: 0, grade: "C", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2111", fullName: "DATA STRUCTURES LAB", att: "90.00" },
-          { code: "CEM 2111", name: "ADVANCED PROGRAMMING LAB", internal: 48, ca: 48, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2111", fullName: "ADVANCED PROGRAMMING LAB", att: "92.00" }
+          { code: "CEM 2101", name: "ADVANCED PROGRAMMING", internal: 40, ca: 20, mta: 20, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2101", fullName: "ADVANCED PROGRAMMING", totalCls: 37, present: 30, absent: 7, att: "81.08" },
+          { code: "SMM 2104", name: "DISCRETE MATHEMATICS", internal: 34, ca: 18, mta: 16, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2104", fullName: "DISCRETE MATHEMATICS", totalCls: 36, present: 28, absent: 8, att: "77.78" },
+          { code: "SMM 2102", name: "PROBABILITY AND STOCHASTIC PROCESS", internal: 36, ca: 16, mta: 20, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2102", fullName: "PROBABILITY AND STOCHASTIC PROCESS", totalCls: 38, present: 32, absent: 6, att: "84.21" },
+          { code: "SMM 2101", name: "COMPUTATIONAL LINEAR ALGEBRA", internal: 37, ca: 20, mta: 17, grade: "B", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2101", fullName: "COMPUTATIONAL LINEAR ALGEBRA", totalCls: 53, present: 41, absent: 12, att: "77.36" },
+          { code: "SMM 2103", name: "ELEMENTARY NUMBER THEORY", internal: 38, ca: 20, mta: 18, grade: "A", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2103", fullName: "ELEMENTARY NUMBER THEORY", totalCls: 39, present: 32, absent: 7, att: "82.05" },
+          { code: "CES 2101", name: "DATA STRUCTURES", internal: 31, ca: 18, mta: 13, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2101", fullName: "DATA STRUCTURES", totalCls: 48, present: 38, absent: 10, att: "79.17" },
+          { code: "CES 2111", name: "DATA STRUCTURES LAB", internal: 39, ca: 36, mta: 3, grade: "C", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2111", fullName: "DATA STRUCTURES LAB", totalCls: 13, present: 13, absent: 0, att: "100" },
+          { code: "CEM 2111", name: "ADVANCED PROGRAMMING LAB", internal: 48, ca: 48, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2111", fullName: "ADVANCED PROGRAMMING LAB", totalCls: 14, present: 13, absent: 1, att: "92.86" }
         ]
       }
     };
+
+    const homeAttOrder = ["SMM 2101", "SMM 2102", "SMM 2103", "SMM 2104", "CES 2101", "CEM 2101", "CEM 2111", "CES 2111"];
+    function renderHomeAttendanceWidget() {
+      const container = document.getElementById("home-attendance-widget");
+      container.innerHTML = "";
+      homeAttOrder.forEach(code => {
+        const sub = academicData.sem3.subjects.find(s => s.code === code);
+        if (sub) {
+          container.innerHTML += `
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="text-gray-700">${sub.code} : ${sub.fullName}</span>
+              <span class="px-3 py-0.5 rounded-full bg-emerald-700 text-white !color-white text-[11px] min-w-[54px] text-center">${sub.att}</span>
+            </div>
+          `;
+        }
+      });
+    }
 
     function getSubjectsBySem(semKey) {
       if (semKey === 'all') {
@@ -826,7 +1318,7 @@
     function showView(viewId) {
       closePopups();
       
-      const views = ['view-home', 'view-insights', 'view-profile', 'view-academics', 'view-finance', 'view-attendance', 'view-schedule', 'view-applications', 'view-support', 'view-calendar', 'view-feedback'];
+      const views = ['view-home', 'view-insights', 'view-profile', 'view-schedule', 'view-academics', 'view-finance', 'view-applications', 'view-attendance', 'view-calendar', 'view-success', 'view-placement', 'view-support', 'view-feedback'];
       views.forEach(id => document.getElementById(id).classList.add("hidden"));
 
       const navBtns = ['home', 'insights', 'profile', 'schedule', 'finance', 'applications'];
@@ -841,7 +1333,15 @@
         }
       });
       
-      if (viewId === 'attendance') {
+      if (viewId === 'insights') {
+        document.getElementById('view-insights').classList.remove("hidden");
+        document.getElementById('insights-loader').classList.remove("hidden");
+        document.getElementById('insights-content').classList.add("hidden");
+        setTimeout(() => {
+          document.getElementById('insights-loader').classList.add("hidden");
+          document.getElementById('insights-content').classList.remove("hidden");
+        }, 700);
+      } else if (viewId === 'attendance') {
         document.getElementById('view-attendance').classList.remove("hidden");
         renderAttendance("sem3");
         document.getElementById("attendance-sem-select").value = "sem3";
@@ -887,29 +1387,24 @@
 
     function renderAttendance(semKey) {
       const data = academicData[semKey];
-      const labels = { sem1: 'Semester - I', sem2: 'Semester - II', sem3: 'Semester - III' };
-      document.getElementById("attendance-pill-title").innerText = labels[semKey];
+      const tbody = document.getElementById("attendance-tbody");
+      tbody.innerHTML = "";
+      const order = semKey === 'sem3' ? homeAttOrder : data.subjects.map(s => s.code);
       
-      const attendanceContainer = document.getElementById("attendance-list");
-      attendanceContainer.innerHTML = "";
-      
-      data.subjects.forEach(item => {
-        const percentageNum = parseFloat(item.att);
-        const badgeColorClass = percentageNum === 0.00 ? "bg-red-600 text-white" : "bg-emerald-700 text-white";
-        
-        const rowHTML = `
-          <div class="flex items-center justify-between py-3.5 px-4 bg-white text-xs">
-            <div class="flex flex-col gap-0.5 max-w-[70%]">
-              <span class="text-gray-800 font-medium tracking-tight">${item.fullCode} : ${item.fullName}</span>
-            </div>
-            <div class="shrink-0">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-semibold text-center tracking-wide block min-w-[65px] ${badgeColorClass}">
-                ${item.att}
-              </span>
-            </div>
-          </div>
+      order.forEach(code => {
+        const item = data.subjects.find(s => s.code === code);
+        if (!item || item.totalCls === 0) return;
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-3 px-3 text-gray-700">${item.code} : ${item.fullName}</td>
+            <td class="py-3 px-3 text-gray-600">${item.code}</td>
+            <td class="py-3 px-3 text-gray-600">A001</td>
+            <td class="py-3 px-3 text-gray-600">${item.totalCls}</td>
+            <td class="py-3 px-3 text-gray-600">${item.present}</td>
+            <td class="py-3 px-3 text-gray-600">${item.absent}</td>
+            <td class="py-3 px-3"><span class="px-3 py-0.5 rounded-full bg-emerald-700 text-white !color-white text-[11px] inline-block min-w-[54px] text-center">${item.att}</span></td>
+          </tr>
         `;
-        attendanceContainer.innerHTML += rowHTML;
       });
     }
 
@@ -945,6 +1440,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       filterNotices('institute');
+      renderHomeAttendanceWidget();
       showView('home');
     });
   </script>
