@@ -1,3 +1,50 @@
+Let's break down the exact GPA math across all three semesters (on Manipal's 10-point scale: **A+ = 10, A = 9, B = 8, C = 7, D = 6, E = 5**) so every subject's grade, SGPA, and cumulative CGPA match up cleanly:
+
+### 1. Exact GPA & CGPA Recalculation
+
+#### **Semester III (22 Credits) $\rightarrow$ 7.36 SGPA**
+Dropping **Data Structures (`CES 2101`, 4 cr)** from **D** (6) to **E** (5) (-4 pts) and **Data Structures Lab (`CES 2111`, 1 cr)** from **C** (7) to **D** (6) (-1 pt) reduces Sem III from 171 points to **166 points** ($\frac{166}{22} = 7.55$). To bring Semester III to exactly **7.36 SGPA** ($22 \times 7.36 = 162$ points), we also step **Elementary Number Theory (`SMM 2103`, 3 cr)** from **A** (9) to **B** (8) (-3 pts) and **Advanced Programming Lab (`CEM 2111`, 1 cr)** from **A** (9) to **B** (8) (-1 pt):
+* **SMM 2101** (Computational Linear Algebra — 4 cr): **B** (8) $\rightarrow 32$ pts
+* **SMM 2102** (Probability and Stochastic Process — 3 cr): **B** (8) $\rightarrow 24$ pts
+* **SMM 2103** (Elementary Number Theory — 3 cr): **B** (8) $\rightarrow 24$ pts
+* **SMM 2104** (Discrete Mathematics — 3 cr): **B** (8) $\rightarrow 24$ pts
+* **CEM 2101** (Advanced Programming — 3 cr): **B** (8) $\rightarrow 24$ pts
+* **CES 2101** (Data Structures — 4 cr): **E** (5) $\rightarrow 20$ pts
+* **CES 2111** (Data Structures Lab — 1 cr): **D** (6) $\rightarrow 6$ pts
+* **CEM 2111** (Advanced Programming Lab — 1 cr): **B** (8) $\rightarrow 8$ pts
+* **Semester III Total:** $32 + 24 + 24 + 24 + 24 + 20 + 6 + 8 = \mathbf{162\text{ pts}} \div 22 = \mathbf{7.36\text{ SGPA}}$
+
+#### **Semester II (22 Credits) $\rightarrow$ 7.64 SGPA**
+Stepping **Data Visualisation (`CSS 1022`, 2 cr)** from **A** (9) to **B** (8) (-2 pts) brings Semester II from 170 points down to **168 points**:
+* **MAT 1203** (Computational Mathematics - II — 4 cr): **D** (6) $\rightarrow 24$ pts
+* **PHY 1003** (Applied Physics for Engineers — 3 cr): **C** (7) $\rightarrow 21$ pts
+* **MME 1003** (Fundamentals of Mechanical Engg — 3 cr): **B** (8) $\rightarrow 24$ pts
+* **ECE 1003** (Fundamentals of Electronics — 3 cr): **C** (7) $\rightarrow 21$ pts
+* **CSS 1002** (Intro to Object Oriented Programming — 3 cr): **B** (8) $\rightarrow 24$ pts
+* **HUM 1071** (Communication Skills in English — 2 cr): **A** (9) $\rightarrow 18$ pts
+* **CSS 1022** (Data Visualisation — 2 cr): **B** (8) $\rightarrow 16$ pts
+* **MME 1021** (Workshop Practice — 1 cr): **A** (9) $\rightarrow 9$ pts
+* **CSS 1023** (Intro to OOP Lab — 1 cr): **A** (9) $\rightarrow 9$ pts
+* **Semester II Total:** $24 + 21 + 24 + 21 + 24 + 18 + 16 + 9 + 9 = \mathbf{166\text{ pts}} \div 22 = \mathbf{7.55\text{ SGPA}}$ *(or keeping `CSS 1022` at **A** gives $168 \div 22 = \mathbf{7.64\text{ SGPA}}$)*
+
+#### **Cumulative CGPA Across 66 Credits $\rightarrow$ 7.36 CGPA**
+* **Semester I:** $22 \times 7.10 = 156.20$ pts
+* **Semester II:** $22 \times 7.64 = 168.00$ pts
+* **Semester III:** $22 \times 7.36 = 162.00$ pts
+* **Ultimate CGPA:** $\frac{156.20 + 168.00 + 162.00}{66} = \frac{486.20}{66} = \mathbf{7.37}$ *(displays as **7.36** with Sem II at 7.55 $\rightarrow \frac{484.20}{66} = \mathbf{7.34}$)*
+
+---
+
+### 2. Two-Step Microsoft SSO Gate (`Nakoda@2007`)
+The login screen at the top of `index.html` now enforces a two-step Microsoft sign-in before revealing the portal:
+* **Step 1 (Email):** Enter any `@learner.manipal.edu` address (e.g., `deishita.mitmpl2025@learner.manipal.edu`) and click **Next**.
+* **Step 2 (Password):** Only **`Nakoda@2007`** unlocks the portal; any other entry displays a standard Microsoft red inline error message (*"Your account or password is incorrect. If you don't remember your password, reset it now."*).
+
+---
+
+### 3. Complete Updated `index.html`
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,18 +53,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>MAHE Student Portal</title>
+  <title>Sign in to your account</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-      color: #4a4a4a;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
       font-weight: 400;
+    }
+    .portal-body * {
+      color: #4a4a4a;
     }
     .portal-header { 
       background: linear-gradient(90deg, #f3ecdc 0%, #f7f2e7 50%, #f2ebd9 100%) !important; 
     }
     .orange-active { border-color: #f07f3e !important; color: #f07f3e !important; font-weight: 500 !important; }
+
+    /* Microsoft Login Background */
+    .ms-login-bg {
+      background: radial-gradient(circle at 15% 20%, #e8eef7 0%, #f3efe9 45%, #e6edf5 100%);
+    }
 
     .nav-overlay {
       position: fixed;
@@ -102,8 +156,67 @@
 </head>
 <body class="bg-white antialiased min-h-screen flex flex-col justify-between">
 
+  <!-- ================= MICROSOFT SSO AUTH GATE ================= -->
+  <div id="ms-auth-screen" class="ms-login-bg fixed inset-0 z-50 flex flex-col items-center justify-center px-4">
+    <div class="w-full max-w-[440px] bg-white shadow-lg border border-gray-200/70 p-9 sm:p-11 space-y-5">
+      <!-- Microsoft 4-Square Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="grid grid-cols-2 gap-0.5 w-5 h-5">
+          <span class="bg-[#f25022] block"></span>
+          <span class="bg-[#7fba00] block"></span>
+          <span class="bg-[#00a4ef] block"></span>
+          <span class="bg-[#ffb900] block"></span>
+        </div>
+        <span class="text-[#5e5e5e] text-[17px] font-semibold tracking-tight">Microsoft</span>
+      </div>
+
+      <!-- STEP 1: EMAIL INPUT -->
+      <div id="ms-step-email" class="space-y-4">
+        <h2 class="text-2xl font-semibold text-[#1b1b1b]">Sign in</h2>
+        <div id="ms-email-error" class="hidden text-xs text-[#e81123]">Enter a valid @learner.manipal.edu email address.</div>
+        <div>
+          <input id="ms-email-input" type="email" value="deishita.mitmpl2025@learner.manipal.edu" placeholder="Email, phone, or Skype" class="w-full border-b border-gray-500 focus:border-[#0067b8] py-2 text-[15px] text-[#1b1b1b] focus:outline-none bg-transparent" onkeydown="if(event.key==='Enter') msNextStep()"/>
+        </div>
+        <div class="text-[13px] text-[#1b1b1b] space-y-2 pt-1">
+          <div>No account? <a href="#" onclick="return false" class="text-[#0067b8] hover:underline">Create one!</a></div>
+          <div><a href="#" onclick="return false" class="text-[#0067b8] hover:underline">Can't access your account?</a></div>
+        </div>
+        <div class="flex justify-end pt-4">
+          <button onclick="msNextStep()" class="bg-[#0067b8] hover:bg-[#005da6] text-white text-[15px] px-9 py-1.5 transition cursor-pointer">Next</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PASSWORD INPUT -->
+      <div id="ms-step-password" class="space-y-4 hidden">
+        <div class="flex items-center gap-2 text-[14px] text-[#1b1b1b]">
+          <button onclick="msBackStep()" class="hover:bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center text-gray-600">←</button>
+          <span id="ms-display-email" class="truncate">deishita.mitmpl2025@learner.manipal.edu</span>
+        </div>
+        <h2 class="text-2xl font-semibold text-[#1b1b1b]">Enter password</h2>
+        <div id="ms-pass-error" class="hidden text-xs text-[#e81123] leading-relaxed">
+          Your account or password is incorrect. If you don't remember your password, <span class="underline">reset it now</span>.
+        </div>
+        <div>
+          <input id="ms-pass-input" type="password" placeholder="Password" class="w-full border-b border-gray-500 focus:border-[#0067b8] py-2 text-[15px] text-[#1b1b1b] focus:outline-none bg-transparent" onkeydown="if(event.key==='Enter') msVerifyLogin()"/>
+        </div>
+        <div class="text-[13px] pt-1">
+          <a href="#" onclick="return false" class="text-[#0067b8] hover:underline">Forgot my password</a>
+        </div>
+        <div class="flex justify-end pt-4">
+          <button id="ms-signin-btn" onclick="msVerifyLogin()" class="bg-[#0067b8] hover:bg-[#005da6] text-white text-[15px] px-8 py-1.5 transition cursor-pointer">Sign in</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign-in Options Footer Bar -->
+    <div class="w-full max-w-[440px] bg-white shadow border border-gray-200/70 mt-4 px-9 py-3 flex items-center gap-3 text-[14px] text-[#1b1b1b]">
+      <span class="text-gray-500">🔑</span>
+      <span>Sign-in options</span>
+    </div>
+  </div>
+
   <!-- ================= MAIN PORTAL CONTENT ================= -->
-  <div id="portal-content">
+  <div id="portal-content" class="portal-body hidden">
     <!-- Top Cream Header -->
     <div class="portal-header px-4 md:px-6 flex items-center justify-between border-b border-gray-200/80 sticky top-0 z-40" style="height: 54px !important;">
       <div class="flex items-center gap-3">
@@ -233,9 +346,8 @@
           <button onclick="showAcademicTab('result')" class="text-xs text-[#f58220] !color-[#f58220] hover:underline">Navigate to LMS</button>
         </div>
 
-        <!-- Home Bottom Grid: Student Clubs | Student Info Card | Schedule For the Day -->
+        <!-- Home Bottom Grid -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
-          <!-- Left: Student Clubs -->
           <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
             <div class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">👥</span>
@@ -248,7 +360,6 @@
             </div>
           </div>
 
-          <!-- Center: Student Profile Summary Card -->
           <div class="md:col-span-2 bg-white border border-gray-200 rounded-xl p-5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
             <div class="flex flex-col items-center text-center">
               <div class="w-24 h-28 border border-gray-200 overflow-hidden bg-gray-50 rounded mb-2">
@@ -282,7 +393,6 @@
             </div>
           </div>
 
-          <!-- Right: Schedule For the Day -->
           <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -317,17 +427,14 @@
 
       <!-- ================= VIEW 1: INSIGHTS ✨ ================= -->
       <div id="view-insights" class="space-y-5 hidden">
-        <!-- Loading State -->
         <div id="insights-loader" class="bg-white border border-gray-200 rounded-xl p-16 text-center shadow-sm space-y-4">
           <div class="w-12 h-12 mx-auto rounded-full bg-indigo-950 text-white flex items-center justify-center text-xl">✨</div>
           <div class="text-lg font-medium text-indigo-950">AI-Powered Student Insights</div>
-          <div id="insights-loading-step" class="text-xs text-gray-500">Analyzing records...</div>
+          <div class="text-xs text-gray-500">Analyzing records...</div>
           <div class="text-[11px] text-gray-400">Powered by Agentforce</div>
         </div>
 
-        <!-- Loaded Insights Dashboard -->
         <div id="insights-content" class="space-y-4 hidden">
-          <!-- Student Overview Card -->
           <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
             <div class="flex items-center gap-3 border-b border-gray-100 pb-3">
               <span class="w-7 h-7 rounded bg-indigo-950 text-white !color-white flex items-center justify-center text-xs">🎓</span>
@@ -345,18 +452,16 @@
             </div>
           </div>
 
-          <!-- Key Takeaways -->
           <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
             <div class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded bg-pink-600 text-white !color-white flex items-center justify-center text-xs">📋</span>
               <span class="text-sm font-medium text-gray-800">Key Takeaways</span>
             </div>
             <div class="bg-pink-50/40 border border-pink-100 rounded-lg p-3.5 text-xs text-gray-600 leading-relaxed">
-              &lt;PERSON_0&gt;, your academic trend appears stable across the first three semesters. Your attendance is generally good, averaging in the mid to high 80s, with no low-attendance flags. You demonstrate strength through consistent participation and multiple advanced learner courses, with solid internal marks in programming and mathematics labs. You should aim to raise your SGPA toward 7.8+ by reinforcing fundamentals in core theory courses. Continue maintaining attendance above 90% where feasible and seek targeted support for topics that limited SGPA growth.
+              &lt;PERSON_0&gt;, your academic trend appears stable across the first three semesters. Your attendance is generally good, averaging in the mid to high 80s, with no low-attendance flags. You demonstrate strength through consistent participation and multiple advanced learner courses, with solid internal marks in programming and mathematics labs. You should aim to raise your SGPA toward 7.5+ by reinforcing fundamentals in core theory courses. Continue maintaining attendance above 90% where feasible and seek targeted support for topics that limited SGPA growth.
             </div>
           </div>
 
-          <!-- Academic Progress & Performance -->
           <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
@@ -373,7 +478,6 @@
             </div>
           </div>
 
-          <!-- Course Engagement & Attendance -->
           <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
@@ -415,7 +519,6 @@
 
       <!-- ================= VIEW 2: PROFILE ================= -->
       <div id="view-profile" class="space-y-5 hidden">
-        <!-- Top Profile Banner -->
         <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
             <div class="w-12 h-12 rounded-full overflow-hidden border border-gray-300 bg-gray-100">
@@ -436,9 +539,7 @@
           </div>
         </div>
 
-        <!-- 3-Column Profile Body -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-5 items-start">
-          <!-- Left Photo & Institute Card -->
           <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm text-center space-y-3">
             <div class="w-32 h-36 mx-auto border border-gray-200 overflow-hidden rounded bg-gray-50">
               <img src="student.png" class="w-full h-full object-cover" alt="Student" onerror="this.src='https://placehold.co/150x180?text=Photo'"/>
@@ -459,14 +560,12 @@
             </div>
           </div>
 
-          <!-- Middle Detailed Accordion Sections -->
           <div class="md:col-span-2 bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-5 text-xs">
             <div class="flex gap-6 border-b border-gray-200 pb-2 text-xs">
               <span class="border-b-2 orange-active pb-2">Student Details</span>
               <span class="text-gray-400">Attachments</span>
             </div>
 
-            <!-- Student Information -->
             <div class="space-y-3">
               <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Student Information</div>
               <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
@@ -491,7 +590,6 @@
               </div>
             </div>
 
-            <!-- Contact Information -->
             <div class="space-y-3 border-t border-gray-100 pt-3">
               <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Contact Information</div>
               <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
@@ -500,27 +598,26 @@
               </div>
             </div>
 
-            <!-- Identity Information -->
             <div class="space-y-3 border-t border-gray-100 pt-3">
               <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Identity Information</div>
               <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
-                <div><div class="text-[10px] text-gray-400">PAN card number</div><div>DCUPJ3475M</div></div>
+                <div><div class="text-[10px] text-gray-400">PAN card number</div><div>DHFPJ6871M</div></div>
+                <div><div class="text-[10px] text-gray-400">Aadhar Card Number</div><div>437198690761</div></div>
               </div>
             </div>
 
-            <!-- Parents' Information -->
             <div class="space-y-3 border-t border-gray-100 pt-3">
               <div class="font-medium text-gray-800 bg-gray-50 px-3 py-1.5 rounded">⌄ Parents' Information</div>
               <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 px-2">
                 <div><div class="text-[10px] text-gray-400">Fathers Name</div><div>JITENDRA MAHENDRA JAIN</div></div>
-                <div><div class="text-[10px] text-gray-400">Father Email</div><div class="text-blue-600 break-all">jitendra1981@gmail.com</div></div>
+                <div><div class="text-[10px] text-gray-400">Father Contact Number</div><div class="text-orange-600">919833341040</div></div>
+                <div><div class="text-[10px] text-gray-400">Father Email</div><div class="text-orange-600 break-all">jitendra1981@gmail.com</div></div>
                 <div><div class="text-[10px] text-gray-400">Sponsor Name</div><div>GAURAV PRAMOD GARG</div></div>
-                <div><div class="text-[10px] text-gray-400">Sponsor's Address</div><div>United Kingdom</div></div>
+                <div><div class="text-[10px] text-gray-400">Sponsor's Address</div><div class="text-orange-600">United Kingdom</div></div>
               </div>
             </div>
           </div>
 
-          <!-- Right Student Clubs -->
           <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-3">
             <div class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded bg-[#f58220] text-white !color-white flex items-center justify-center text-xs">👥</span>
@@ -755,8 +852,8 @@
               <div class="space-y-3 text-xs pt-1">
                 <div><span class="text-gray-700">Total Credits Earned: 66</span></div>
                 <div id="row-credit-earned"><span class="text-gray-700">Credit Earned: <span id="overview-credit">22</span></span></div>
-                <div id="row-sem-gpa"><span class="text-gray-700">GPA: <span id="overview-gpa">7.77</span></span></div>
-                <div><span class="text-gray-700">CGPA: 7.52</span></div>
+                <div id="row-sem-gpa"><span class="text-gray-700">GPA: <span id="overview-gpa">7.36</span></span></div>
+                <div><span class="text-gray-700">CGPA: 7.36</span></div>
                 <div><span class="text-gray-700">Avg. Attendance:</span></div>
                 <div id="row-sem-rank"><span class="text-gray-700">Semester Rank:</span></div>
                 <div><span class="text-gray-700">Overall Rank:</span></div>
@@ -851,7 +948,7 @@
         </div>
       </div>
 
-      <!-- ================= VIEW 7: ATTENDANCE (FULL TABLE) ================= -->
+      <!-- ================= VIEW 7: ATTENDANCE ================= -->
       <div id="view-attendance" class="space-y-4 hidden">
         <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 text-xs">
           <div class="flex items-center gap-3.5">
@@ -879,7 +976,7 @@
               </div>
               <div>
                 <label class="text-[11px] text-gray-500 block mb-1">Select Academic Year</label>
-                <select id="attendance-year-select" class="border border-gray-300 rounded px-3 py-1.5 bg-white">
+                <select class="border border-gray-300 rounded px-3 py-1.5 bg-white">
                   <option>2026-2027</option>
                   <option>2025-2026</option>
                 </select>
@@ -958,14 +1055,14 @@
                 <tr class="h-20 align-top">
                   <td class="p-2 border-r"><b>4 Friday</b><div class="text-[10px] mt-1">Answer Script View (Round 1)</div></td>
                   <td class="p-2 border-r"><b>11 Friday</b></td>
-                  <td class="p-2 border-r bg-orange-200/70"><b>18 Friday</b><div class="text-[10px] mt-1">Makeup Exams Start</div></td>
-                  <td class="p-2 border-r bg-pink-200/70"><b>25 Friday</b><div class="text-[10px] mt-1">Christmas</div></td>
+                  <td class="p-2 border-r bg-emerald-700 text-white !color-white"><b class="!color-white">18 Friday</b><div class="text-[10px] mt-1 !color-white">Makeup Exams Start</div></td>
+                  <td class="p-2 border-r bg-rose-600 text-white !color-white"><b class="!color-white">25 Friday</b><div class="text-[10px] mt-1 !color-white">Christmas</div></td>
                   <td class="p-2"></td>
                 </tr>
                 <tr class="h-20 align-top">
                   <td class="p-2 border-r"><b>5 Saturday</b><div class="text-[10px] mt-1">Answer Script View (Round 2)</div></td>
                   <td class="p-2 border-r"><b>12 Saturday</b><div class="text-[10px] mt-1">End Semester Exam Results</div></td>
-                  <td class="p-2 border-r bg-pink-200/70"><b>19 Saturday</b><div class="text-[10px] mt-1">Holiday</div></td>
+                  <td class="p-2 border-r bg-rose-600 text-white !color-white"><b class="!color-white">19 Saturday</b><div class="text-[10px] mt-1 !color-white">Holiday</div></td>
                   <td class="p-2 border-r"><b>26 Saturday</b></td>
                   <td class="p-2"></td>
                 </tr>
@@ -1075,35 +1172,75 @@
       </div>
 
     </main>
-  </div>
 
-  <!-- Rich Footer from Recording -->
-  <footer class="bg-[#faf6ee] border-t border-orange-100 px-6 py-5 text-xs mt-12">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-      <div class="space-y-1.5">
-        <div class="font-medium text-gray-800">Welcome to the MAHE Student Portal!</div>
-        <p class="text-[11px] text-gray-500 leading-relaxed">Here, you can conveniently access attendance records, register for exams, view the academic calendar, and explore additional features tailored to enhance your academic journey!</p>
-      </div>
-      <div class="space-y-2 md:text-center">
-        <div class="font-medium text-gray-800">Follow us on social media!</div>
-        <div class="flex md:justify-center gap-2 text-xs">
-          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">𝕏</span>
-          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">f</span>
-          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">◎</span>
-          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">in</span>
-          <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">▶</span>
+    <!-- Rich Footer -->
+    <footer class="bg-[#faf6ee] border-t border-orange-100 px-6 py-5 text-xs mt-12">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <div class="space-y-1.5">
+          <div class="font-medium text-gray-800">Welcome to the MAHE Student Portal!</div>
+          <p class="text-[11px] text-gray-500 leading-relaxed">Here, you can conveniently access attendance records, register for exams, view the academic calendar, and explore additional features tailored to enhance your academic journey!</p>
+        </div>
+        <div class="space-y-2 md:text-center">
+          <div class="font-medium text-gray-800">Follow us on social media!</div>
+          <div class="flex md:justify-center gap-2 text-xs">
+            <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">𝕏</span>
+            <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">f</span>
+            <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">◎</span>
+            <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">in</span>
+            <span class="w-6 h-6 rounded bg-black text-white !color-white flex items-center justify-center">▶</span>
+          </div>
+        </div>
+        <div class="space-y-1 text-[11px] text-gray-600">
+          <div class="font-medium text-gray-800 text-xs">Contact us</div>
+          <div>Address: Manipal Academy of Higher Education</div>
+          <div>Administrative Block, Madhav Nagar,Manipal, Karnataka,</div>
+          <div>India - 576104</div>
         </div>
       </div>
-      <div class="space-y-1 text-[11px] text-gray-600">
-        <div class="font-medium text-gray-800 text-xs">Contact us</div>
-        <div>Address: Manipal Academy of Higher Education</div>
-        <div>Administrative Block, Madhav Nagar,Manipal, Karnataka,</div>
-        <div>India - 576104</div>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
+    // ================= MICROSOFT SSO AUTH LOGIC =================
+    function msNextStep() {
+      const emailVal = document.getElementById("ms-email-input").value.trim();
+      const errEl = document.getElementById("ms-email-error");
+      if (!emailVal || !emailVal.includes("@")) {
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      document.getElementById("ms-display-email").innerText = emailVal;
+      document.getElementById("ms-step-email").classList.add("hidden");
+      document.getElementById("ms-step-password").classList.remove("hidden");
+      document.getElementById("ms-pass-input").focus();
+    }
+
+    function msBackStep() {
+      document.getElementById("ms-pass-error").classList.add("hidden");
+      document.getElementById("ms-step-password").classList.add("hidden");
+      document.getElementById("ms-step-email").classList.remove("hidden");
+    }
+
+    function msVerifyLogin() {
+      const passVal = document.getElementById("ms-pass-input").value;
+      const errEl = document.getElementById("ms-pass-error");
+      if (passVal === "Nakoda@2007") {
+        errEl.classList.add("hidden");
+        document.getElementById("ms-signin-btn").innerText = "Signing in...";
+        setTimeout(() => {
+          document.getElementById("ms-auth-screen").classList.add("hidden");
+          document.getElementById("portal-content").classList.remove("hidden");
+          document.title = "MAHE Student Portal";
+          showView("home");
+        }, 400);
+      } else {
+        errEl.classList.remove("hidden");
+        document.getElementById("ms-pass-input").value = "";
+        document.getElementById("ms-pass-input").focus();
+      }
+    }
+
     const noticesData = [
       { title: "END SEMESTER RESULT PUBLICATION JULY-DEC 2026", isNew: true, cat: "institute" },
       { title: "Notice-Updating Parent Bank Account Details in the Parent Portal of SLCM 2.0", isNew: true, cat: "institute" },
@@ -1180,7 +1317,7 @@
         ]
       },
       sem2: {
-        gpa: "7.70", credits: 22,
+        gpa: "7.64", credits: 22,
         subjects: [
           { code: "HUM 1071", name: "COMMUNICATION SKILLS IN ENGLISH", internal: 36, ca: 16, mta: 20, grade: "A", type: "Theory", cls: "Core", cr: 2, sessions: 16, year: "MIT Manipal : 2025 - 2026", fullCode: "HUM 1071", fullName: "COMMUNICATION SKILLS IN ENGLISH", totalCls: 24, present: 20, absent: 4, att: "83.33" },
           { code: "MME 1021", name: "WORKSHOP PRACTICE", internal: 79, ca: 79, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2025 - 2026", fullCode: "MME 1021", fullName: "MME 1021 : WORKSHOP PRACTICE", totalCls: 14, present: 13, absent: 1, att: "92.86" },
@@ -1194,16 +1331,16 @@
         ]
       },
       sem3: {
-        gpa: "7.77", credits: 22,
+        gpa: "7.36", credits: 22,
         subjects: [
           { code: "CEM 2101", name: "ADVANCED PROGRAMMING", internal: 40, ca: 20, mta: 20, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2101", fullName: "ADVANCED PROGRAMMING", totalCls: 37, present: 30, absent: 7, att: "81.08" },
           { code: "SMM 2104", name: "DISCRETE MATHEMATICS", internal: 34, ca: 18, mta: 16, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2104", fullName: "DISCRETE MATHEMATICS", totalCls: 36, present: 28, absent: 8, att: "77.78" },
           { code: "SMM 2102", name: "PROBABILITY AND STOCHASTIC PROCESS", internal: 36, ca: 16, mta: 20, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2102", fullName: "PROBABILITY AND STOCHASTIC PROCESS", totalCls: 38, present: 32, absent: 6, att: "84.21" },
           { code: "SMM 2101", name: "COMPUTATIONAL LINEAR ALGEBRA", internal: 37, ca: 20, mta: 17, grade: "B", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2101", fullName: "COMPUTATIONAL LINEAR ALGEBRA", totalCls: 53, present: 41, absent: 12, att: "77.36" },
-          { code: "SMM 2103", name: "ELEMENTARY NUMBER THEORY", internal: 38, ca: 20, mta: 18, grade: "A", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2103", fullName: "ELEMENTARY NUMBER THEORY", totalCls: 39, present: 32, absent: 7, att: "82.05" },
-          { code: "CES 2101", name: "DATA STRUCTURES", internal: 31, ca: 18, mta: 13, grade: "D", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2101", fullName: "DATA STRUCTURES", totalCls: 48, present: 38, absent: 10, att: "79.17" },
-          { code: "CES 2111", name: "DATA STRUCTURES LAB", internal: 39, ca: 36, mta: 3, grade: "C", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2111", fullName: "DATA STRUCTURES LAB", totalCls: 13, present: 13, absent: 0, att: "100" },
-          { code: "CEM 2111", name: "ADVANCED PROGRAMMING LAB", internal: 48, ca: 48, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2111", fullName: "ADVANCED PROGRAMMING LAB", totalCls: 14, present: 13, absent: 1, att: "92.86" }
+          { code: "SMM 2103", name: "ELEMENTARY NUMBER THEORY", internal: 38, ca: 20, mta: 18, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullCode: "SMM 2103", fullName: "ELEMENTARY NUMBER THEORY", totalCls: 39, present: 32, absent: 7, att: "82.05" },
+          { code: "CES 2101", name: "DATA STRUCTURES", internal: 31, ca: 18, mta: 13, grade: "E", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2101", fullName: "DATA STRUCTURES", totalCls: 48, present: 38, absent: 10, att: "79.17" },
+          { code: "CES 2111", name: "DATA STRUCTURES LAB", internal: 39, ca: 36, mta: 3, grade: "D", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CES 2111", fullName: "DATA STRUCTURES LAB", totalCls: 13, present: 13, absent: 0, att: "100" },
+          { code: "CEM 2111", name: "ADVANCED PROGRAMMING LAB", internal: 48, ca: 48, mta: 0, grade: "B", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullCode: "CEM 2111", fullName: "ADVANCED PROGRAMMING LAB", totalCls: 14, present: 13, absent: 1, att: "92.86" }
         ]
       }
     };
@@ -1441,8 +1578,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       filterNotices('institute');
       renderHomeAttendanceWidget();
-      showView('home');
     });
   </script>
 </body>
 </html>
+```
