@@ -42,8 +42,8 @@
     .portal-body :is(.rounded-xl, .rounded-lg) { border-radius: 5px; }
     .portal-body .border-gray-200 { border-color: var(--line); }
     .portal-body .shadow-sm { box-shadow: var(--shadow); }
-    .portal-body .bg-\[\#f58220\] { background: var(--orange); }
-    .portal-body :is(.text-\[\#f58220\], .\!color-\[\#f58220\]) { color: var(--orange); }
+    .portal-body .bg-\[\#f58220\] { background: #f58220; }
+    .portal-body :is(.text-\[\#f58220\], .\!color-\[\#f58220\]) { color: #f58220; }
     .portal-body .bg-emerald-600, .portal-body .bg-emerald-700 { background: #277740; }
     button, select, summary { cursor: pointer; }
     button:disabled { opacity: .54; cursor: default; }
@@ -58,22 +58,23 @@
       z-index: 500;
     }
     .skip-link:focus { transform: none; }
+    /* Restored Original Manipal Header & Logo */
     .portal-header {
-      position: relative;
-      min-height: clamp(72px, 7vw, 102px);
-      padding: 12px clamp(18px, 2.4vw, 36px);
-      background: linear-gradient(90deg, #f3ecdc 0%, #f7f2e7 50%, #f2ebd9 100%);
+      background: linear-gradient(90deg, #f3ecdc 0%, #f7f2e7 50%, #f2ebd9 100%) !important;
       border-bottom: 1px solid #e4d5c6;
+      min-height: 54px;
+      padding: 8px 24px;
     }
     .portal-header .institute-logo {
-      width: clamp(125px, 12vw, 180px);
-      height: auto;
-      mix-blend-mode: multiply;
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: normal;
     }
     .profile-shortcut { width: 35px; height: 35px; border: 1px solid #bcad9c; }
-    .header-action { padding: 5px; border-radius: 3px; color: var(--orange); }
+    .header-action { padding: 5px; border-radius: 3px; color: #f58220; }
     .portal-body nav {
-      background: var(--orange);
+      background: #f58220 !important;
       justify-content: flex-start;
       min-height: 43px;
       padding: 0 clamp(14px, 2vw, 32px);
@@ -91,8 +92,8 @@
       font-size: 14px;
     }
     .portal-body nav [aria-current="page"] {
-      background: var(--teal);
-      border-color: #fad0ad;
+      background: #a85513 !important;
+      border-color: transparent !important;
     }
     #more-dropdown {
       background: #fff;
@@ -135,19 +136,19 @@
       justify-content: center;
     }
     .degree-steps .sem-pill-first {
-      background: var(--orange); color: #fff;
+      background: #f58220; color: #fff;
       border-radius: 9999px 0 0 9999px;
       clip-path: polygon(0% 0%, 93% 0%, 100% 50%, 93% 100%, 0% 100%);
     }
     .degree-steps .sem-pill-done {
-      background: var(--orange); color: #fff;
+      background: #f58220; color: #fff;
       clip-path: polygon(0% 0%, 93% 0%, 100% 50%, 93% 100%, 0% 100%, 7% 50%);
     }
     .degree-steps .sem-pill-active {
       border-color: var(--teal); color: var(--teal); background: #fff; font-weight: 700;
     }
     .notice-board { border: var(--border); padding: clamp(12px, 1.4vw, 20px); }
-    .notice-board button[aria-pressed="true"] { background: var(--peach); box-shadow: inset 3px 0 var(--orange); }
+    .notice-board button[aria-pressed="true"] { background: var(--peach); box-shadow: inset 3px 0 #f58220; }
     #notice-list { background: #f8eee8; padding: 4px 11px; }
     .notice-item { border-bottom: 1px solid #e4d7cf; }
     .notice-item summary, .profile-section summary {
@@ -187,9 +188,6 @@
     }
     #view-academics td, #view-attendance td, #view-applications td {
       padding: 9px 10px; border-bottom: var(--border);
-    }
-    .column-sort {
-      display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 5px; color: inherit; text-align: left;
     }
     .control { border: var(--border); background: #fff; padding: 4px 10px; border-radius: 4px; }
     #portal-dialog { width: min(460px, 92vw); border: var(--border); border-radius: 6px; padding: 20px; }
@@ -524,7 +522,7 @@
               </div>
               <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">✓</span>
-                <div><div class="font-medium">CES 2111 : DATA STRUCTURES LAB</div><div class="text-gray-500 text-[11px]">100% Attendance, Mid-term marks: 3.</div></div>
+                <div><div class="font-medium">CES 2111 : DATA STRUCTURES LAB</div><div class="text-gray-500 text-[11px]">100% Attendance, Mid-term marks: 9.</div></div>
               </div>
               <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-100 flex items-center gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">✓</span>
@@ -898,7 +896,7 @@
           <div class="flex items-center gap-2.5 text-sm font-medium">
             <span class="w-6 h-6 rounded bg-[#1d70b8] text-white flex items-center justify-center text-xs">⠿</span> Available Applications
           </div>
-          <button type="button" onclick="popup('Apply for SSR','SSR applications are submitted directly in SLcM 2.0.')" class="bg-[#f58220] text-white text-xs px-4 py-2 rounded">Apply for SSP</button>
+          <button type="button" onclick="popup('Apply for SSP','SSP applications are submitted directly in SLcM 2.0.')" class="bg-[#f58220] text-white text-xs px-4 py-2 rounded">Apply for SSP</button>
         </div>
 
         <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm space-y-3">
@@ -1221,7 +1219,7 @@
           { code: "SMM 2101", name: "COMPUTATIONAL LINEAR ALGEBRA", internal: 37, ca: 20, mta: 17, grade: "B", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullName: "COMPUTATIONAL LINEAR ALGEBRA", totalCls: 53, present: 41, absent: 12, att: "77.36" },
           { code: "SMM 2103", name: "ELEMENTARY NUMBER THEORY", internal: 38, ca: 20, mta: 18, grade: "B", type: "Theory", cls: "Core", cr: 3, sessions: 24, year: "MIT Manipal : 2026 - 2027", fullName: "ELEMENTARY NUMBER THEORY", totalCls: 39, present: 32, absent: 7, att: "82.05" },
           { code: "CES 2101", name: "DATA STRUCTURES", internal: 31, ca: 18, mta: 13, grade: "E", type: "Theory", cls: "Core", cr: 4, sessions: 32, year: "MIT Manipal : 2026 - 2027", fullName: "DATA STRUCTURES", totalCls: 48, present: 38, absent: 10, att: "79.17" },
-          { code: "CES 2111", name: "DATA STRUCTURES LAB", internal: 39, ca: 36, mta: 3, grade: "D", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullName: "DATA STRUCTURES LAB", totalCls: 13, present: 13, absent: 0, att: "100" },
+          { code: "CES 2111", name: "DATA STRUCTURES LAB", internal: 45, ca: 36, mta: 9, grade: "D", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullName: "DATA STRUCTURES LAB", totalCls: 13, present: 13, absent: 0, att: "100" },
           { code: "CEM 2111", name: "ADVANCED PROGRAMMING LAB", internal: 48, ca: 48, mta: 0, grade: "A", type: "Lab", cls: "Core", cr: 1, sessions: 8, year: "MIT Manipal : 2026 - 2027", fullName: "ADVANCED PROGRAMMING LAB", totalCls: 14, present: 13, absent: 1, att: "92.86" }
         ]
       }
