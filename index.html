@@ -198,7 +198,7 @@
       .home-student, .home-attendance { grid-column: auto; }
     }
     @media (max-width: 767px) {
-      .portal-body nav { display: none; }
+      .portal-body nav { display: flex; overflow-x: auto; }
       .home-grid { grid-template-columns: minmax(0, 1fr); }
       .home-student, .home-attendance { grid-column: auto; }
       .profile-fields { grid-template-columns: minmax(0, 1fr); }
@@ -285,7 +285,7 @@
     </div>
 
     <!-- Primary Orange Navigation -->
-    <nav aria-label="Main navigation" class="hidden md:flex items-center shadow-sm relative">
+    <nav aria-label="Main navigation" class="flex overflow-x-auto items-center shadow-sm relative">
       <button type="button" id="nav-home" onclick="showView('home')">Home</button>
       <button type="button" id="nav-insights" onclick="showView('insights')" class="flex items-center gap-1"><span>Insights</span><span class="text-amber-200 text-xs">✨</span></button>
       <button type="button" id="nav-profile" onclick="showView('profile')">Profile</button>
